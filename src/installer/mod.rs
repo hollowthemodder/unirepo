@@ -85,6 +85,11 @@ pub fn install_packages(
         return Err(UniRepoError::Cancelled);
     }
 
+    let mut per_manifest_components = Vec::with_capacity(manifests.len());
+    for m in &manifests {
+        per_manifest_components.push(prompt_optional_components(m, noconfirm)?);
+    }
+
     for m in &manifests {
         let mut sys_deps = m.dependencies.clone();
         if m.format == PackageFormat::Flatpak && !sys_deps.iter().any(|d| d == "flatpak") {
@@ -94,21 +99,52 @@ pub fn install_packages(
     }
 
     println!(":: Retrieving packages...");
-    let total = manifests.len();
-    let mut downloaded_paths = Vec::with_capacity(total);
+    let mut downloaded_paths = Vec::with_capacity(manifests.len());
     for m in &manifests {
         downloaded_paths.push(retrieve_and_verify(m, ctx)?);
     }
 
+    let total_steps: usize = manifests.len()
+        + per_manifest_components
+            .iter()
+            .map(|c| c.len())
+            .sum::<usize>();
+
     println!(":: Processing package changes...");
     ensure_sudo_cached_if_needed(&ctx.bin_dir)?;
-    for (idx, (manifest, download_dest)) in manifests.iter().zip(downloaded_paths.iter()).enumerate()
+    let mut step_num = 0usize;
+    for ((manifest, download_dest), selected_components) in manifests
+        .iter()
+        .zip(downloaded_paths.iter())
+        .zip(per_manifest_components.iter())
     {
-        let selected_components = prompt_optional_components(manifest, noconfirm)?;
-        print_step_bar(idx + 1, total, "installing", &manifest.name, 0);
-        install_prepared(manifest, download_dest, db, ctx, &selected_components)?;
-        print_step_bar(idx + 1, total, "installing", &manifest.name, 100);
+        step_num += 1;
+        print_step_bar(step_num, total_steps, "installing", &manifest.name, 0);
+        install_base_only(manifest, download_dest, db, ctx)?;
+        print_step_bar(step_num, total_steps, "installing", &manifest.name, 100);
         println!();
+
+        if !selected_components.is_empty() {
+            let app_dir = ctx.apps_base_dir.join(&manifest.name);
+            let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
+            for comp in selected_components {
+                step_num += 1;
+                print_step_bar(step_num, total_steps, "installing", &comp.name, 0);
+                let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
+                let comp_record = InstalledPackage {
+                    name: comp.name.clone(),
+                    version: manifest.version.clone(),
+                    installed_at: current_timestamp_utc(),
+                    source_repo: ctx.source_repo.clone(),
+                    downloaded_file: String::new(),
+                    sha256: manifest.sha256.clone(),
+                    format: manifest.format.clone(),
+                };
+                db.record_install(&comp_record, &comp_files, std::slice::from_ref(&manifest.name))?;
+                print_step_bar(step_num, total_steps, "installing", &comp.name, 100);
+                println!();
+            }
+        }
     }
 
     ensure_bin_dir_in_path(&ctx.bin_dir, &manifests[0].name);
@@ -132,13 +168,54 @@ pub fn install_single(
     ctx: &InstallContext,
 ) -> Result<Vec<String>> {
     let download_dest = retrieve_and_verify(manifest, ctx)?;
-    install_prepared(
-        manifest,
-        &download_dest,
-        db,
-        ctx,
-        &manifest.optional_components,
-    )
+    let mut all_tracked = install_base_only(manifest, &download_dest, db, ctx)?;
+    if !manifest.optional_components.is_empty() {
+        let app_dir = ctx.apps_base_dir.join(&manifest.name);
+        let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
+        for comp in &manifest.optional_components {
+            let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
+            let comp_record = InstalledPackage {
+                name: comp.name.clone(),
+                version: manifest.version.clone(),
+                installed_at: current_timestamp_utc(),
+                source_repo: ctx.source_repo.clone(),
+                downloaded_file: String::new(),
+                sha256: manifest.sha256.clone(),
+                format: manifest.format.clone(),
+            };
+            db.record_install(&comp_record, &comp_files, std::slice::from_ref(&manifest.name))?;
+            all_tracked.extend(comp_files);
+        }
+    }
+    Ok(all_tracked)
+}
+
+fn install_base_only(
+    manifest: &PackageManifest,
+    download_dest: &Path,
+    db: &mut Database,
+    ctx: &InstallContext,
+) -> Result<Vec<String>> {
+    let installer: Box<dyn PackageInstaller> = match manifest.format {
+        PackageFormat::AppImage => Box::new(AppImageInstaller),
+        PackageFormat::Deb => Box::new(DebInstaller),
+        PackageFormat::Flatpak => Box::new(FlatpakInstaller),
+        PackageFormat::Rpm => Box::new(RpmInstaller),
+        PackageFormat::Tar => Box::new(TarInstaller),
+    };
+
+    let outcome = installer.install(manifest, download_dest, ctx, db)?;
+    let base_record = InstalledPackage {
+        name: manifest.name.clone(),
+        version: manifest.version.clone(),
+        installed_at: current_timestamp_utc(),
+        source_repo: ctx.source_repo.clone(),
+        downloaded_file: download_dest.to_string_lossy().into_owned(),
+        sha256: manifest.sha256.clone(),
+        format: manifest.format.clone(),
+    };
+    db.record_install(&base_record, &outcome.installed_files, &outcome.dependencies)?;
+    Ok(outcome.installed_files)
 }
 
 fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Result<PathBuf> {
@@ -194,58 +271,6 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
     }
 
     Ok(download_dest)
-}
-
-fn install_prepared(
-    manifest: &PackageManifest,
-    download_dest: &Path,
-    db: &mut Database,
-    ctx: &InstallContext,
-    selected_components: &[OptionalComponent],
-) -> Result<Vec<String>> {
-    let installer: Box<dyn PackageInstaller> = match manifest.format {
-        PackageFormat::AppImage => Box::new(AppImageInstaller),
-        PackageFormat::Deb => Box::new(DebInstaller),
-        PackageFormat::Flatpak => Box::new(FlatpakInstaller),
-        PackageFormat::Rpm => Box::new(RpmInstaller),
-        PackageFormat::Tar => Box::new(TarInstaller),
-    };
-
-    let mut outcome = installer.install(manifest, download_dest, ctx, db)?;
-
-    // Record the base package first
-    let base_record = InstalledPackage {
-        name: manifest.name.clone(),
-        version: manifest.version.clone(),
-        installed_at: current_timestamp_utc(),
-        source_repo: ctx.source_repo.clone(),
-        downloaded_file: download_dest.to_string_lossy().into_owned(),
-        sha256: manifest.sha256.clone(),
-        format: manifest.format.clone(),
-    };
-    let mut all_tracked = outcome.installed_files.clone();
-    db.record_install(&base_record, &outcome.installed_files, &outcome.dependencies)?;
-
-    if !selected_components.is_empty() {
-        let app_dir = ctx.apps_base_dir.join(&manifest.name);
-        let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
-        for comp in selected_components {
-            let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
-            let comp_record = InstalledPackage {
-                name: comp.name.clone(),
-                version: manifest.version.clone(),
-                installed_at: current_timestamp_utc(),
-                source_repo: ctx.source_repo.clone(),
-                downloaded_file: String::new(),
-                sha256: manifest.sha256.clone(),
-                format: manifest.format.clone(),
-            };
-            db.record_install(&comp_record, &comp_files, std::slice::from_ref(&manifest.name))?;
-            all_tracked.extend(comp_files);
-        }
-    }
-
-    Ok(all_tracked)
 }
 
 fn prompt_optional_components(

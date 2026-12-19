@@ -1,5 +1,5 @@
 use std::fs;
-use std::io::{Read, Write};
+use std::io::{BufWriter, Read, Write};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -13,33 +13,54 @@ use crate::utils::{Result, UniRepoError};
 
 /// Synchronizes a UniRepo repository from `repo_url` (either `https://...` or `file://...`)
 /// into `dest_dir`, validating `index.json` and every package manifest.
+/// Uses a shared HTTP client and parallel worker threads for fast synchronization.
 pub fn sync_repository(repo_url: &str, dest_dir: &Path) -> Result<RepositoryIndex> {
     let base = repo_url.trim_end_matches('/');
     info!("Synchronizing repository from '{base}' into '{}'", dest_dir.display());
 
-    let index_json = fetch_text(base, "index.json")?;
+    let client = http_client()?;
+    let index_json = fetch_text_with_client(&client, base, "index.json")?;
     let index: RepositoryIndex = serde_json::from_str(&index_json)?;
 
     fs::create_dir_all(dest_dir)?;
     fs::write(dest_dir.join("index.json"), &index_json)?;
 
-    for entry in &index.packages {
-        validate_package_name(&entry.name)?;
-        let rel_str = entry
-            .manifest_path
-            .clone()
-            .unwrap_or_else(|| format!("packages/{}/package.json", entry.name));
+    let worker_count = index.packages.len().clamp(1, 8);
+    let chunk_size = (index.packages.len() + worker_count - 1) / worker_count;
 
-        debug!("Fetching manifest '{rel_str}'");
-        let manifest_json = fetch_text(base, &rel_str)?;
-        // Validate manifest before caching it locally
-        let _manifest = PackageManifest::from_json_str(&manifest_json)?;
+    let errors: Vec<UniRepoError> = std::thread::scope(|s| {
+        let mut handles = Vec::new();
+        for chunk in index.packages.chunks(chunk_size.max(1)) {
+            let client_ref = &client;
+            handles.push(s.spawn(move || -> Result<()> {
+                for entry in chunk {
+                    validate_package_name(&entry.name)?;
+                    let rel_str = entry
+                        .manifest_path
+                        .clone()
+                        .unwrap_or_else(|| format!("packages/{}/package.json", entry.name));
 
-        let target_path = safe_join(dest_dir, Path::new(&rel_str))?;
-        if let Some(parent) = target_path.parent() {
-            fs::create_dir_all(parent)?;
+                    debug!("Fetching manifest '{rel_str}'");
+                    let manifest_json = fetch_text_with_client(client_ref, base, &rel_str)?;
+                    let _manifest = PackageManifest::from_json_str(&manifest_json)?;
+
+                    let target_path = safe_join(dest_dir, Path::new(&rel_str))?;
+                    if let Some(parent) = target_path.parent() {
+                        fs::create_dir_all(parent)?;
+                    }
+                    fs::write(&target_path, &manifest_json)?;
+                }
+                Ok(())
+            }));
         }
-        fs::write(&target_path, &manifest_json)?;
+        handles
+            .into_iter()
+            .filter_map(|h| h.join().ok().and_then(|r| r.err()))
+            .collect()
+    });
+
+    if let Some(err) = errors.into_iter().next() {
+        return Err(err);
     }
 
     Ok(index)
@@ -85,9 +106,10 @@ pub fn download_file_with_progress(
     }
 
     let total_bytes = response.content_length();
-    let mut out = fs::File::create(dest_path)?;
-    let mut buf = [0u8; 32 * 1024];
+    let mut out = BufWriter::with_capacity(128 * 1024, fs::File::create(dest_path)?);
+    let mut buf = vec![0u8; 128 * 1024];
     let mut downloaded: u64 = 0;
+    let start = Instant::now();
     let mut last_draw = Instant::now();
 
     loop {
@@ -102,39 +124,48 @@ pub fn download_file_with_progress(
 
         if let Some(label) = progress_label {
             if last_draw.elapsed() >= Duration::from_millis(80) {
-                draw_progress(label, downloaded, total_bytes);
+                draw_progress(label, downloaded, total_bytes, start.elapsed());
                 last_draw = Instant::now();
             }
         }
     }
+    out.flush()?;
 
     if let Some(label) = progress_label {
-        draw_progress(label, downloaded, total_bytes);
+        draw_progress(label, downloaded, total_bytes, start.elapsed());
         println!();
     }
 
     Ok(())
 }
 
-fn draw_progress(label: &str, downloaded: u64, total: Option<u64>) {
+fn draw_progress(label: &str, downloaded: u64, total: Option<u64>, elapsed: Duration) {
     let dl_mib = downloaded as f64 / (1024.0 * 1024.0);
+    let secs = elapsed.as_secs_f64().max(0.001);
+    let speed_mib = dl_mib / secs;
+    let speed_str = if speed_mib >= 1.0 {
+        format!("{speed_mib:5.1} MiB/s")
+    } else {
+        format!("{:5.0} KiB/s", (downloaded as f64 / 1024.0) / secs)
+    };
+
     match total {
         Some(t) if t > 0 => {
             let pct = ((downloaded as f64 / t as f64) * 100.0).min(100.0);
             let total_mib = t as f64 / (1024.0 * 1024.0);
-            let width = 24usize;
+            let width = 22usize;
             let filled = ((pct / 100.0) * width as f64).round() as usize;
             let bar: String = "#".repeat(filled) + &"-".repeat(width.saturating_sub(filled));
-            print!("\r  {label:<24} {dl_mib:6.2} / {total_mib:6.2} MiB  [{bar}] {pct:5.1}%");
+            print!("\r  {label:<22} {dl_mib:6.2}/{total_mib:6.2} MiB  {speed_str}  [{bar}] {pct:5.1}%");
         }
         _ => {
-            print!("\r  {label:<24} {dl_mib:6.2} MiB");
+            print!("\r  {label:<22} {dl_mib:6.2} MiB  {speed_str}");
         }
     }
     let _ = std::io::stdout().flush();
 }
 
-fn fetch_text(base: &str, rel_path: &str) -> Result<String> {
+fn fetch_text_with_client(client: &Client, base: &str, rel_path: &str) -> Result<String> {
     if let Some(local_root) = base.strip_prefix("file://") {
         let full = safe_join(Path::new(local_root), Path::new(rel_path))?;
         return Ok(fs::read_to_string(full)?);
@@ -152,7 +183,6 @@ fn fetch_text(base: &str, rel_path: &str) -> Result<String> {
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let url = format!("{base}/{}{sep}cb={ts}", rel_path.trim_start_matches('/'));
-    let client = http_client()?;
     let response = client
         .get(&url)
         .header("Cache-Control", "no-cache")

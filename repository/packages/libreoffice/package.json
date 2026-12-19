@@ -22,13 +22,61 @@
     ],
     "terminal": false
   },
-  "icon_url": "https://cdn.simpleicons.org/libreoffice/18A303",
+  "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-main.svg",
   "optional_components": [
-    {"name": "libreoffice-writer", "label": "LibreOffice Writer", "description": "Word processor", "args": ["--writer"], "icon_url": "https://cdn.simpleicons.org/libreofficewriter/0369A3"},
-    {"name": "libreoffice-calc", "label": "LibreOffice Calc", "description": "Spreadsheet editor", "args": ["--calc"], "icon_url": "https://cdn.simpleicons.org/libreofficecalc/18A303"},
-    {"name": "libreoffice-impress", "label": "LibreOffice Impress", "description": "Presentation designer", "args": ["--impress"], "icon_url": "https://cdn.simpleicons.org/libreofficeimpress/D8531E"},
-    {"name": "libreoffice-draw", "label": "LibreOffice Draw", "description": "Vector graphics & flowcharts", "args": ["--draw"], "icon_url": "https://cdn.simpleicons.org/libreofficedraw/E38C00"},
-    {"name": "libreoffice-math", "label": "LibreOffice Math", "description": "Formula editor", "args": ["--math"], "icon_url": "https://cdn.simpleicons.org/libreofficemath/C42D5C"},
-    {"name": "libreoffice-base", "label": "LibreOffice Base", "description": "Database manager", "args": ["--base"], "icon_url": "https://cdn.simpleicons.org/libreofficebase/8B3D92"}
+    {
+      "name": "libreoffice-writer",
+      "label": "LibreOffice Writer",
+      "description": "Word processor",
+      "args": [
+        "--writer"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-writer.svg"
+    },
+    {
+      "name": "libreoffice-calc",
+      "label": "LibreOffice Calc",
+      "description": "Spreadsheet editor",
+      "args": [
+        "--calc"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-calc.svg"
+    },
+    {
+      "name": "libreoffice-impress",
+      "label": "LibreOffice Impress",
+      "description": "Presentation designer",
+      "args": [
+        "--impress"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-impress.svg"
+    },
+    {
+      "name": "libreoffice-draw",
+      "label": "LibreOffice Draw",
+      "description": "Vector graphics & flowcharts",
+      "args": [
+        "--draw"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-draw.svg"
+    },
+    {
+      "name": "libreoffice-math",
+      "label": "LibreOffice Math",
+      "description": "Formula editor",
+      "args": [
+        "--math"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-math.svg"
+    },
+    {
+      "name": "libreoffice-base",
+      "label": "LibreOffice Base",
+      "description": "Database manager",
+      "args": [
+        "--base"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/libreoffice-base.svg"
+    }
   ]
 }
