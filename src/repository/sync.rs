@@ -146,10 +146,16 @@ fn fetch_text(base: &str, rel_path: &str) -> Result<String> {
         )));
     }
 
-    let url = format!("{base}/{}", rel_path.trim_start_matches('/'));
+    let sep = if base.contains('?') { '&' } else { '?' };
+    let ts = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let url = format!("{base}/{}{sep}cb={ts}", rel_path.trim_start_matches('/'));
     let client = http_client()?;
     let response = client
         .get(&url)
+        .header("Cache-Control", "no-cache")
         .send()
         .map_err(|e| UniRepoError::Network(format!("Request to '{url}' failed: {e}")))?;
 

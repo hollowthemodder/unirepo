@@ -1,0 +1,23 @@
+{
+  "name": "bat",
+  "version": "0.27.0",
+  "description": "A cat clone with syntax highlighting and Git integration",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat_0.27.0_amd64.deb",
+  "sha256": "cbcdec9f7a1fa051a2ff931a6db3219cc714717eb0b316368baecda34df824ab",
+  "dependencies": [],
+  "homepage": "https://github.com/sharkdp/bat",
+  "license": "MIT",
+  "executable": "usr/bin/bat",
+  "desktop_entry": {
+    "name": "bat",
+    "generic_name": "Pager",
+    "comment": "cat clone with wings",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

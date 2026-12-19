@@ -1,0 +1,23 @@
+{
+  "name": "fd",
+  "version": "10.5.2",
+  "description": "Simple, fast, and user-friendly alternative to find",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd_10.5.2_amd64.deb",
+  "sha256": "342a9d1618c4340668cb7ad96d353064bf226ac403add80e587103975d5fa49c",
+  "dependencies": [],
+  "homepage": "https://github.com/sharkdp/fd",
+  "license": "MIT",
+  "executable": "usr/bin/fd",
+  "desktop_entry": {
+    "name": "fd",
+    "generic_name": "File Finder",
+    "comment": "Fast file search CLI",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

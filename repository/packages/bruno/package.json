@@ -1,0 +1,25 @@
+{
+  "name": "bruno",
+  "version": "4.4.0",
+  "description": "Fast, Git-friendly open-source API client (Postman/Insomnia alternative)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x86_64_linux.AppImage",
+  "sha256": "49f9b2e5c552a37522ccae240bf22bb9783213216e3b196297522808ebb191f9",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.usebruno.com",
+  "license": "MIT",
+  "executable": "bruno_4.4.0_x86_64_linux.AppImage",
+  "desktop_entry": {
+    "name": "Bruno",
+    "generic_name": "API Client",
+    "comment": "Explore and test APIs",
+    "categories": [
+      "Development"
+    ],
+    "terminal": false
+  }
+}

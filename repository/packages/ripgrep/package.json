@@ -1,0 +1,23 @@
+{
+  "name": "ripgrep",
+  "version": "16.0.0",
+  "description": "Ultra-fast recursive line-oriented regex search tool (rg)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep_16.0.0-1_amd64.deb",
+  "sha256": "85805ba7789271983505acf690c9d9dcc53219e71cff87311e84e64cd1632939",
+  "dependencies": [],
+  "homepage": "https://github.com/BurntSushi/ripgrep",
+  "license": "MIT",
+  "executable": "usr/bin/rg",
+  "desktop_entry": {
+    "name": "ripgrep",
+    "generic_name": "Text Search",
+    "comment": "Fast recursive grep",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

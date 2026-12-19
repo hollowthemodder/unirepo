@@ -1,0 +1,27 @@
+{
+  "name": "keepassxc",
+  "version": "2.8.0",
+  "description": "Cross-platform community-driven port of KeePass Password Safe",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage",
+  "sha256": "3ab1bfbb422272334b48057e6bfc984c839375d9a1cd9350c4ea62ca0b55ca5f",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://keepassxc.org",
+  "license": "GPL-3.0",
+  "executable": "KeePassXC-2.8.0-1-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "KeePassXC",
+    "generic_name": "Password Manager",
+    "comment": "Manage passwords securely",
+    "categories": [
+      "Utility",
+      "Security"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/keepassxc/6CAC4D"
+}

@@ -54,9 +54,100 @@
     },
     {
       "name": "cinderdesktop",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Cinder Desktop - An agent playground, built for Linux",
       "format": "tar",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "linusware",
+      "version": "latest",
+      "description": "LinusWare launcher (lwlauncher) for Linux",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "obsidian",
+      "version": "1.15.1",
+      "description": "Powerful knowledge base that works on top of local Markdown files",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "keepassxc",
+      "version": "2.8.0",
+      "description": "Cross-platform community-driven port of KeePass Password Safe",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "audacity",
+      "version": "4.0.2",
+      "description": "Free, open-source, cross-platform audio editor and recorder",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "localsend",
+      "version": "1.19.1",
+      "description": "Open-source cross-platform alternative to AirDrop for local file sharing",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "bruno",
+      "version": "4.4.0",
+      "description": "Fast, Git-friendly open-source API client (Postman/Insomnia alternative)",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "zen-browser",
+      "version": "1.27.1",
+      "description": "Privacy-focused, customizable Firefox-based web browser",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "fastfetch",
+      "version": "2.73.1",
+      "description": "Fast, customizable neofetch-like system information tool",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "bat",
+      "version": "0.27.0",
+      "description": "A cat clone with syntax highlighting and Git integration",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "fd",
+      "version": "10.5.2",
+      "description": "Simple, fast, and user-friendly alternative to find",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "ripgrep",
+      "version": "16.0.0",
+      "description": "Ultra-fast recursive line-oriented regex search tool (rg)",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "bottom",
+      "version": "0.15.0",
+      "description": "Customizable cross-platform graphical process/system monitor for the terminal",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "vscodium",
+      "version": "1.143.17232",
+      "description": "Community-driven, freely-licensed binary distribution of VS Code",
+      "format": "deb",
       "architecture": "x86_64"
     }
   ]

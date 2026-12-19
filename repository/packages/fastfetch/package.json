@@ -1,0 +1,24 @@
+{
+  "name": "fastfetch",
+  "version": "2.73.1",
+  "description": "Fast, customizable neofetch-like system information tool",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-linux-amd64.deb",
+  "sha256": "2654351546c3a3ecb81f8ace541d797a35c88aa350b69649108d83ab07c2cc39",
+  "dependencies": [],
+  "homepage": "https://github.com/fastfetch-cli/fastfetch",
+  "license": "MIT",
+  "executable": "usr/bin/fastfetch",
+  "desktop_entry": {
+    "name": "Fastfetch",
+    "generic_name": "System Info",
+    "comment": "Display system information",
+    "categories": [
+      "System",
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

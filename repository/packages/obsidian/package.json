@@ -1,0 +1,27 @@
+{
+  "name": "obsidian",
+  "version": "1.15.1",
+  "description": "Powerful knowledge base that works on top of local Markdown files",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.AppImage",
+  "sha256": "515ff49bb263d08841069adc46002dae94562e5041fb7762b3a1dcb7be10a51a",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://obsidian.md",
+  "license": "Proprietary",
+  "executable": "Obsidian-1.15.1.AppImage",
+  "desktop_entry": {
+    "name": "Obsidian",
+    "generic_name": "Markdown Notes",
+    "comment": "Knowledge base on local Markdown files",
+    "categories": [
+      "Office",
+      "Utility"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/obsidian/7C3AED"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "vscodium",
+  "version": "1.143.17232",
+  "description": "Community-driven, freely-licensed binary distribution of VS Code",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_amd64.deb",
+  "sha256": "988330df203f4d2dbfb9ee0052a0356a27af7c0a2a7ff606424c531ae4a7b538",
+  "dependencies": [],
+  "homepage": "https://vscodium.com",
+  "license": "MIT",
+  "executable": "usr/share/codium/codium",
+  "desktop_entry": {
+    "name": "VSCodium",
+    "generic_name": "Code Editor",
+    "comment": "Free/Libre Open Source Software Binaries of VS Code",
+    "categories": [
+      "Development",
+      "IDE"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/vscodium/2F80ED"
+}

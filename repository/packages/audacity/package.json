@@ -1,0 +1,27 @@
+{
+  "name": "audacity",
+  "version": "4.0.2",
+  "description": "Free, open-source, cross-platform audio editor and recorder",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-linux-4.0.2-x86_64.AppImage",
+  "sha256": "a5f8787aa13cdb500a60fc013403b986776876b960cca962bc6e7fff066172f3",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.audacityteam.org",
+  "license": "GPL-2.0",
+  "executable": "audacity-linux-4.0.2-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Audacity",
+    "generic_name": "Audio Editor",
+    "comment": "Record and edit audio files",
+    "categories": [
+      "AudioVideo",
+      "Audio"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/audacity/0000CC"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "linusware",
+  "version": "latest",
+  "description": "LinusWare launcher (lwlauncher) for Linux",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://linusware.org/dl/launcher/bin/lwlauncher",
+  "sha256": "c228c6e41104dbc10f3fb2804e481563ee2ab5cd3f9d5b34c5421844dc72bf13",
+  "dependencies": [],
+  "homepage": "https://linusware.org",
+  "license": "Proprietary",
+  "executable": "lwlauncher",
+  "desktop_entry": {
+    "name": "LinusWare",
+    "generic_name": "Game Launcher",
+    "comment": "Launch LinusWare",
+    "categories": ["Game", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://raw.githubusercontent.com/Ring0lw/lwlauncher/main/assets/linusware.svg"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bottom",
+  "version": "0.15.0",
+  "description": "Customizable cross-platform graphical process/system monitor for the terminal",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_amd64.deb",
+  "sha256": "02aabca9cd9dd41d3fbf3642e96b5a7b266027fd0ba9eb78a96e4c5eeabcd8c8",
+  "dependencies": [],
+  "homepage": "https://github.com/ClementTsang/bottom",
+  "license": "MIT",
+  "executable": "usr/bin/btm",
+  "desktop_entry": {
+    "name": "bottom",
+    "generic_name": "System Monitor",
+    "comment": "Terminal system monitor",
+    "categories": [
+      "System",
+      "Monitor"
+    ],
+    "terminal": true
+  }
+}

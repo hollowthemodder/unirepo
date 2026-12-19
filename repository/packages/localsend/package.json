@@ -1,0 +1,26 @@
+{
+  "name": "localsend",
+  "version": "1.19.1",
+  "description": "Open-source cross-platform alternative to AirDrop for local file sharing",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.AppImage",
+  "sha256": "4759ffbe0e6bfe126ff27025b151a803333ed05afe97a9407b5457812a6800ff",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://localsend.org",
+  "license": "MIT",
+  "executable": "LocalSend-1.19.1-linux-x86-64.AppImage",
+  "desktop_entry": {
+    "name": "LocalSend",
+    "generic_name": "File Sharing",
+    "comment": "Share files over local network",
+    "categories": [
+      "Network",
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

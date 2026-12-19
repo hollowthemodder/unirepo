@@ -1,0 +1,27 @@
+{
+  "name": "zen-browser",
+  "version": "1.27.1",
+  "description": "Privacy-focused, customizable Firefox-based web browser",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen-x86_64.AppImage",
+  "sha256": "88fdf879f7c1e2c144a54e96bdeabd05fa1885700122bfe89abd84337fe283b9",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://zen-browser.app",
+  "license": "MPL-2.0",
+  "executable": "zen-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Zen Browser",
+    "generic_name": "Web Browser",
+    "comment": "Browse the web privately",
+    "categories": [
+      "Network",
+      "WebBrowser"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/zenbrowser/F76F53"
+}
