@@ -149,6 +149,13 @@
       "description": "Community-driven, freely-licensed binary distribution of VS Code",
       "format": "deb",
       "architecture": "x86_64"
+    },
+    {
+      "name": "lm-studio",
+      "version": "0.4.31-1",
+      "description": "LM Studio - Discover, download, and run local LLMs privately",
+      "format": "appimage",
+      "architecture": "x86_64"
     }
   ]
 }

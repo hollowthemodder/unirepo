@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **21 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **22 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -15,6 +15,7 @@ UniRepo currently tracks **21 packages** in the default repository (`hollowthemo
 | `fd` | `10.5.2` | `deb` | `x86_64` | Simple, fast, and user-friendly alternative to find |
 | `keepassxc` | `2.8.0` | `appimage` | `x86_64` | Cross-platform community-driven port of KeePass Password Safe |
 | `linusware` | `latest` | `appimage` | `x86_64` | LinusWare launcher (lwlauncher) for Linux |
+| `lm-studio` | `0.4.31-1` | `appimage` | `x86_64` | LM Studio - Discover, download, and run local LLMs privately |
 | `localsend` | `1.19.1` | `appimage` | `x86_64` | Open-source cross-platform alternative to AirDrop for local file sharing |
 | `neovim` | `0.10.4` | `appimage` | `x86_64` | Hyperextensible Vim-based text editor |
 | `obsidian` | `1.15.1` | `appimage` | `x86_64` | Powerful knowledge base that works on top of local Markdown files |
