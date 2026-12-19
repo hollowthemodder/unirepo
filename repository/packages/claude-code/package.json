@@ -1,0 +1,24 @@
+{
+  "name": "claude-code",
+  "version": "2.1.353",
+  "description": "Anthropic Claude Code - Agentic coding tool that lives in your terminal",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://downloads.claude.ai/claude-code-releases/2.1.353/linux-x64/claude",
+  "sha256": "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399",
+  "dependencies": [],
+  "homepage": "https://code.claude.com",
+  "license": "Proprietary",
+  "executable": "claude",
+  "desktop_entry": {
+    "name": "Claude Code",
+    "generic_name": "AI Coding Agent",
+    "comment": "Anthropic Claude Code CLI",
+    "categories": [
+      "Development"
+    ],
+    "terminal": true
+  },
+  "icon_url": "https://cdn.simpleicons.org/anthropic/D97757"
+}

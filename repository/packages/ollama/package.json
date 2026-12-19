@@ -1,0 +1,25 @@
+{
+  "name": "ollama",
+  "version": "0.40.25",
+  "description": "Get up and running with large language models locally",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "tar",
+  "download_url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst",
+  "sha256": "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99",
+  "dependencies": [],
+  "homepage": "https://ollama.com",
+  "license": "MIT",
+  "executable": "bin/ollama",
+  "desktop_entry": {
+    "name": "Ollama",
+    "generic_name": "Local LLM Runner",
+    "comment": "Run large language models locally",
+    "categories": [
+      "Development",
+      "Utility"
+    ],
+    "terminal": true
+  },
+  "icon_url": "https://cdn.simpleicons.org/ollama/000000"
+}

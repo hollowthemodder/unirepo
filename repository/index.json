@@ -205,6 +205,34 @@
       "description": "Free and open-source non-linear video editor by KDE",
       "format": "appimage",
       "architecture": "x86_64"
+    },
+    {
+      "name": "codex",
+      "version": "0.179.0",
+      "description": "OpenAI Codex CLI - Lightweight coding agent that runs in your terminal",
+      "format": "tar",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "antigravity-ide",
+      "version": "2.42.0",
+      "description": "Google Antigravity multi-agent orchestration IDE",
+      "format": "tar",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "claude-code",
+      "version": "2.1.353",
+      "description": "Anthropic Claude Code - Agentic coding tool that lives in your terminal",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "ollama",
+      "version": "0.40.25",
+      "description": "Get up and running with large language models locally",
+      "format": "tar",
+      "architecture": "x86_64"
     }
   ]
 }
