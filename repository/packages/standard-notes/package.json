@@ -1,0 +1,27 @@
+{
+  "name": "standard-notes",
+  "version": "3.203.0",
+  "description": "End-to-end encrypted notes app for digitalists and professionals",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-linux-x86_64.AppImage",
+  "sha256": "fca8dca9f2bcf870efdb29032f4bae13c83f12b730d82a90a390cb2be8759d4a",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://standardnotes.com",
+  "license": "GPL-3.0",
+  "executable": "standard-notes-3.203.0-linux-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Standard Notes",
+    "generic_name": "Encrypted Notes",
+    "comment": "A free, open-source, and completely encrypted notes app",
+    "categories": [
+      "Office",
+      "Utility"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/standardnotes/086DD6"
+}

@@ -233,6 +233,97 @@
       "description": "Get up and running with large language models locally",
       "format": "tar",
       "architecture": "x86_64"
+    },
+    {
+      "name": "inkscape",
+      "version": "1.4",
+      "description": "Professional vector graphics editor",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "krita",
+      "version": "6.0.5",
+      "description": "Professional free and open-source digital painting application",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "onlyoffice",
+      "version": "10.0.0",
+      "description": "Open-source office suite for documents, spreadsheets, and presentations",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "musescore",
+      "version": "4.7.8",
+      "description": "Create, play, and print beautiful sheet music",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "blender",
+      "version": "5.3.1",
+      "description": "Free and open-source 3D creation suite",
+      "format": "tar",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "shotcut",
+      "version": "26.11.15",
+      "description": "Free, open-source, cross-platform video editor",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "digikam",
+      "version": "9.2.0",
+      "description": "Advanced open-source digital photo management application",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "bitwarden",
+      "version": "2026.11.2",
+      "description": "Open-source password manager for individuals, teams, and organizations",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "libreoffice",
+      "version": "still",
+      "description": "Free and open-source office suite (Writer, Calc, Impress, Draw, Math, Base)",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "standard-notes",
+      "version": "3.203.0",
+      "description": "End-to-end encrypted notes app for digitalists and professionals",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "drawio",
+      "version": "32.8.8",
+      "description": "diagrams.net (draw.io) desktop diagramming and flowchart application",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "arduino-ide",
+      "version": "2.3.11",
+      "description": "Open-source electronics prototyping IDE for Arduino boards",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "balena-etcher",
+      "version": "2.1.12",
+      "description": "Flash OS images to SD cards and USB drives safely and easily",
+      "format": "deb",
+      "architecture": "x86_64"
     }
   ]
 }

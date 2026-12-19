@@ -210,6 +210,7 @@ mod tests {
             }),
             icon_url: None,
             install_notes: None,
+            optional_components: vec![],
         };
 
         let exec_path = Path::new("/opt/unirepo/apps/demo-app/demo.AppImage");

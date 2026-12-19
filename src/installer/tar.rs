@@ -132,6 +132,7 @@ mod tests {
             desktop_entry: None,
             icon_url: None,
             install_notes: None,
+            optional_components: vec![],
         };
 
         let db = Database::open_in_memory().unwrap();

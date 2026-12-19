@@ -1,0 +1,27 @@
+{
+  "name": "drawio",
+  "version": "32.8.8",
+  "description": "diagrams.net (draw.io) desktop diagramming and flowchart application",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-x86_64-32.8.8.AppImage",
+  "sha256": "a67314709218cbafe2e78d9afe778e3f55f66b1f88914ea18f9033d8cc24985b",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.diagrams.net",
+  "license": "Apache-2.0",
+  "executable": "drawio-x86_64-32.8.8.AppImage",
+  "desktop_entry": {
+    "name": "diagrams.net",
+    "generic_name": "Diagram Editor",
+    "comment": "Create flowcharts and diagrams",
+    "categories": [
+      "Graphics",
+      "Office"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/diagramsdotnet/F08705"
+}

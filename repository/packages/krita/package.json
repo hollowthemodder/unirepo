@@ -1,0 +1,27 @@
+{
+  "name": "krita",
+  "version": "6.0.5",
+  "description": "Professional free and open-source digital painting application",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://download.kde.org/stable/krita/6.0.5/krita-6.0.5-x86_64.AppImage",
+  "sha256": "e269c691f1968878f647d8e5f9a9289953a33a7652cc8b972c81867582618cbb",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://krita.org",
+  "license": "GPL-3.0",
+  "executable": "krita-6.0.5-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Krita",
+    "generic_name": "Digital Painting",
+    "comment": "Digital painting and illustration",
+    "categories": [
+      "Graphics",
+      "2DGraphics"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/krita/3BABFF"
+}

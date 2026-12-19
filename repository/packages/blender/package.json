@@ -1,0 +1,25 @@
+{
+  "name": "blender",
+  "version": "5.3.1",
+  "description": "Free and open-source 3D creation suite",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "tar",
+  "download_url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz",
+  "sha256": "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe",
+  "dependencies": [],
+  "homepage": "https://www.blender.org",
+  "license": "GPL-3.0",
+  "executable": "blender-5.3.1-linux-x64/blender",
+  "desktop_entry": {
+    "name": "Blender",
+    "generic_name": "3D Modeler",
+    "comment": "3D modeling, animation, rendering and post-production",
+    "categories": [
+      "Graphics",
+      "3DGraphics"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/blender/EA7600"
+}

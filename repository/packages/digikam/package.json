@@ -1,0 +1,27 @@
+{
+  "name": "digikam",
+  "version": "9.2.0",
+  "description": "Advanced open-source digital photo management application",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://download.kde.org/stable/digikam/9.2.0/digiKam-9.2.0-Qt6-x86-64.appimage",
+  "sha256": "bc95f6999b82612805fcc81d55e6a5c95aaa882acfca7f0bed87ec7840f7f37f",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.digikam.org",
+  "license": "GPL-2.0",
+  "executable": "digiKam-9.2.0-Qt6-x86-64.appimage",
+  "desktop_entry": {
+    "name": "digiKam",
+    "generic_name": "Photo Management",
+    "comment": "Manage your photographs like a professional",
+    "categories": [
+      "Graphics",
+      "Photography"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/kde/1D99F3"
+}

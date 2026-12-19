@@ -1,0 +1,27 @@
+{
+  "name": "shotcut",
+  "version": "26.11.15",
+  "description": "Free, open-source, cross-platform video editor",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-linux-x86_64-26.11.15.AppImage",
+  "sha256": "5e2324f32eafc72de0cbd5f1882c54b058ec94efd6973e3f197b844ca4311c4a",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://shotcut.org",
+  "license": "GPL-3.0",
+  "executable": "shotcut-linux-x86_64-26.11.15.AppImage",
+  "desktop_entry": {
+    "name": "Shotcut",
+    "generic_name": "Video Editor",
+    "comment": "Edit videos",
+    "categories": [
+      "AudioVideo",
+      "Video"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/shotcut/115C77"
+}

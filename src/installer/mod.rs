@@ -12,13 +12,13 @@ use std::path::{Path, PathBuf};
 use log::{debug, info};
 
 use crate::database::{Database, InstalledPackage};
-use crate::desktop::DesktopPaths;
+use crate::desktop::{integrate_desktop_entry, DesktopPaths};
 use crate::installer::appimage::AppImageInstaller;
 use crate::installer::deb::DebInstaller;
 use crate::installer::flatpak::FlatpakInstaller;
 use crate::installer::rpm::RpmInstaller;
 use crate::installer::tar::TarInstaller;
-use crate::package::{PackageFormat, PackageManifest};
+use crate::package::{DesktopEntryInfo, OptionalComponent, PackageFormat, PackageManifest};
 use crate::repository::sync::download_file_with_progress;
 use crate::repository::RepositoryReader;
 use crate::security::{check_file_conflicts, verify_file_sha256};
@@ -103,8 +103,9 @@ pub fn install_packages(
     println!(":: Processing package changes...");
     for (idx, (manifest, download_dest)) in manifests.iter().zip(downloaded_paths.iter()).enumerate()
     {
+        let selected_components = prompt_optional_components(manifest, noconfirm)?;
         print_step_bar(idx + 1, total, "installing", &manifest.name, 0);
-        install_prepared(manifest, download_dest, db, ctx)?;
+        install_prepared(manifest, download_dest, db, ctx, &selected_components)?;
         print_step_bar(idx + 1, total, "installing", &manifest.name, 100);
         println!();
     }
@@ -130,7 +131,13 @@ pub fn install_single(
     ctx: &InstallContext,
 ) -> Result<Vec<String>> {
     let download_dest = retrieve_and_verify(manifest, ctx)?;
-    install_prepared(manifest, &download_dest, db, ctx)
+    install_prepared(
+        manifest,
+        &download_dest,
+        db,
+        ctx,
+        &manifest.optional_components,
+    )
 }
 
 fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Result<PathBuf> {
@@ -193,6 +200,7 @@ fn install_prepared(
     download_dest: &Path,
     db: &mut Database,
     ctx: &InstallContext,
+    selected_components: &[OptionalComponent],
 ) -> Result<Vec<String>> {
     let installer: Box<dyn PackageInstaller> = match manifest.format {
         PackageFormat::AppImage => Box::new(AppImageInstaller),
@@ -200,10 +208,17 @@ fn install_prepared(
         PackageFormat::Flatpak => Box::new(FlatpakInstaller),
         PackageFormat::Rpm => Box::new(RpmInstaller),
         PackageFormat::Tar => Box::new(TarInstaller),
-        _ => unreachable!(),
     };
 
-    let outcome = installer.install(manifest, download_dest, ctx, db)?;
+    let mut outcome = installer.install(manifest, download_dest, ctx, db)?;
+    if !selected_components.is_empty() {
+        let app_dir = ctx.apps_base_dir.join(&manifest.name);
+        let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
+        for comp in selected_components {
+            let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
+            outcome.installed_files.extend(comp_files);
+        }
+    }
 
     let record = InstalledPackage {
         name: manifest.name.clone(),
@@ -218,6 +233,122 @@ fn install_prepared(
     let installed_files = outcome.installed_files.clone();
     db.record_install(&record, &outcome.installed_files, &outcome.dependencies)?;
     Ok(installed_files)
+}
+
+fn prompt_optional_components(
+    manifest: &PackageManifest,
+    noconfirm: bool,
+) -> Result<Vec<OptionalComponent>> {
+    use std::io::{self, Write};
+    if manifest.optional_components.is_empty() {
+        return Ok(Vec::new());
+    }
+    if noconfirm {
+        return Ok(manifest.optional_components.clone());
+    }
+
+    println!("\n:: Optional components for {}:", manifest.name);
+    for (i, comp) in manifest.optional_components.iter().enumerate() {
+        println!("  {}) {:<22} - {}", i + 1, comp.name, comp.description);
+    }
+    println!("  A) All components");
+    print!(":: Enter selection (e.g. 1 3 or A) [A]: ");
+    io::stdout().flush()?;
+
+    let mut input = String::new();
+    io::stdin().read_line(&mut input)?;
+    parse_component_selection(&input, &manifest.optional_components)
+}
+
+fn parse_component_selection(
+    input: &str,
+    all: &[OptionalComponent],
+) -> Result<Vec<OptionalComponent>> {
+    let trimmed = input.trim();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("a") || trimmed.eq_ignore_ascii_case("all")
+    {
+        return Ok(all.to_vec());
+    }
+
+    let mut selected = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for token in trimmed.split(|c: char| c.is_whitespace() || c == ',') {
+        if token.is_empty() {
+            continue;
+        }
+        let idx = token.parse::<usize>().map_err(|_| {
+            UniRepoError::Cli(format!(
+                "Invalid component selection '{token}' (expected 1..{} or A)",
+                all.len()
+            ))
+        })?;
+        if idx == 0 || idx > all.len() {
+            return Err(UniRepoError::Cli(format!(
+                "Component number {idx} out of range (1..{})",
+                all.len()
+            )));
+        }
+        if seen.insert(idx) {
+            selected.push(all[idx - 1].clone());
+        }
+    }
+    Ok(selected)
+}
+
+fn install_component_wrapper(
+    parent: &PackageManifest,
+    main_exec: &Path,
+    comp: &OptionalComponent,
+    ctx: &InstallContext,
+    db: &Database,
+) -> Result<Vec<String>> {
+    use std::os::unix::fs::PermissionsExt;
+    crate::security::validate_package_name(&comp.name)?;
+    let app_dir = ctx.apps_base_dir.join(&parent.name);
+    let wrapper_path = app_dir.join(&comp.name);
+    let args_str = comp
+        .args
+        .iter()
+        .map(|a| format!("\"{}\"", a.replace('"', "\\\"")))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let script = if args_str.is_empty() {
+        format!("#!/bin/sh\nexec \"{}\" \"$@\"\n", main_exec.display())
+    } else {
+        format!(
+            "#!/bin/sh\nexec \"{}\" {} \"$@\"\n",
+            main_exec.display(),
+            args_str
+        )
+    };
+    fs::write(&wrapper_path, script)?;
+    fs::set_permissions(&wrapper_path, fs::Permissions::from_mode(0o755))?;
+
+    let mut files = vec![wrapper_path.to_string_lossy().into_owned()];
+    let bin_link = link_executable(&comp.name, &wrapper_path, &ctx.bin_dir, db)?;
+    files.push(bin_link.to_string_lossy().into_owned());
+
+    let mut comp_manifest = parent.clone();
+    comp_manifest.name = comp.name.clone();
+    comp_manifest.description = comp.description.clone();
+    comp_manifest.desktop_entry = Some(DesktopEntryInfo {
+        name: Some(comp.label.clone()),
+        generic_name: None,
+        comment: Some(comp.description.clone()),
+        categories: parent
+            .desktop_entry
+            .as_ref()
+            .map(|d| d.categories.clone())
+            .unwrap_or_else(|| vec!["Office".into()]),
+        terminal: false,
+        mime_types: vec![],
+        startup_wm_class: None,
+    });
+    let desktop_files = integrate_desktop_entry(&comp_manifest, &wrapper_path, &ctx.desktop_paths)?;
+    for df in desktop_files {
+        files.push(df.to_string_lossy().into_owned());
+    }
+    Ok(files)
 }
 
 fn ensure_bin_dir_in_path(bin_dir: &Path, sample_cmd: &str) {
@@ -327,6 +458,30 @@ mod tests {
 
         let content = fs::read_to_string(&rc).unwrap();
         assert_eq!(content.matches(line).count(), 1);
+    }
+
+    #[test]
+    fn parses_optional_component_selection() {
+        let all = vec![
+            OptionalComponent {
+                name: "lo-writer".into(),
+                label: "Writer".into(),
+                description: "Word".into(),
+                args: vec!["--writer".into()],
+            },
+            OptionalComponent {
+                name: "lo-calc".into(),
+                label: "Calc".into(),
+                description: "Sheet".into(),
+                args: vec!["--calc".into()],
+            },
+        ];
+        assert_eq!(parse_component_selection("A", &all).unwrap().len(), 2);
+        assert_eq!(parse_component_selection("", &all).unwrap().len(), 2);
+        let one = parse_component_selection("2", &all).unwrap();
+        assert_eq!(one.len(), 1);
+        assert_eq!(one[0].name, "lo-calc");
+        assert!(parse_component_selection("9", &all).is_err());
     }
 }
 

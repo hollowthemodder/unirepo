@@ -1,0 +1,27 @@
+{
+  "name": "musescore",
+  "version": "4.7.8",
+  "description": "Create, play, and print beautiful sheet music",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124-x86_64.AppImage",
+  "sha256": "afd44bd4917225b6ec6e7030ed2e9085250ac5f33e5ff617d7f9cdab7b4d5979",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://musescore.org",
+  "license": "GPL-3.0",
+  "executable": "MuseScore-Studio-4.7.8.261202124-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "MuseScore Studio",
+    "generic_name": "Music Notation",
+    "comment": "Create, play, and print sheet music",
+    "categories": [
+      "AudioVideo",
+      "Music"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/musescore/1A74B4"
+}

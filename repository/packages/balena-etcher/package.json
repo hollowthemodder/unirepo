@@ -1,0 +1,24 @@
+{
+  "name": "balena-etcher",
+  "version": "2.1.12",
+  "description": "Flash OS images to SD cards and USB drives safely and easily",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/balena-etcher_2.1.12_amd64.deb",
+  "sha256": "1210dd4c708746e1760575f0c65cfa600bc435a759471165eda8c36e308b4629",
+  "dependencies": [],
+  "homepage": "https://etcher.balena.io",
+  "license": "Apache-2.0",
+  "executable": "opt/balenaEtcher/balena-etcher",
+  "desktop_entry": {
+    "name": "balenaEtcher",
+    "generic_name": "Image Flasher",
+    "comment": "Flash OS images to SD cards and USB drives",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/balena/00AEEF"
+}

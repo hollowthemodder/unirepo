@@ -1,0 +1,27 @@
+{
+  "name": "bitwarden",
+  "version": "2026.11.2",
+  "description": "Open-source password manager for individuals, teams, and organizations",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-x86_64.AppImage",
+  "sha256": "55cca1ae2de34e50037fecb7baf94de43e7aaf7409fb715cc944b7850fb43e78",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://bitwarden.com",
+  "license": "GPL-3.0",
+  "executable": "bit-Bitwarden-2026.11.2-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Bitwarden",
+    "generic_name": "Password Manager",
+    "comment": "A secure and free password manager",
+    "categories": [
+      "Utility",
+      "Security"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/bitwarden/175DDC"
+}

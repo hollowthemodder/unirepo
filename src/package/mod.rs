@@ -63,6 +63,16 @@ pub struct DesktopEntryInfo {
     pub startup_wm_class: Option<String>,
 }
 
+/// Optional sub-application component selectable during installation (e.g., LibreOffice Writer/Calc).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OptionalComponent {
+    pub name: String,
+    pub label: String,
+    pub description: String,
+    #[serde(default)]
+    pub args: Vec<String>,
+}
+
 /// Complete JSON package manifest (`packages/<name>/package.json`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PackageManifest {
@@ -84,6 +94,8 @@ pub struct PackageManifest {
     pub icon_url: Option<String>,
     #[serde(default)]
     pub install_notes: Option<String>,
+    #[serde(default)]
+    pub optional_components: Vec<OptionalComponent>,
 }
 
 impl PackageManifest {

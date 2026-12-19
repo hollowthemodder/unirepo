@@ -1,0 +1,27 @@
+{
+  "name": "inkscape",
+  "version": "1.4",
+  "description": "Professional vector graphics editor",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://inkscape.org/release/inkscape-1.4/gnulinux/appimage/dl/",
+  "sha256": "2056d0515ba22dac153ec273f4519b56da07b9126889ad6794c1ed3dc274f4f0",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://inkscape.org",
+  "license": "GPL-2.0",
+  "executable": "Inkscape-1.4-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Inkscape",
+    "generic_name": "Vector Graphics Editor",
+    "comment": "Create and edit Scalable Vector Graphics images",
+    "categories": [
+      "Graphics",
+      "VectorGraphics"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/inkscape/000000"
+}

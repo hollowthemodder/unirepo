@@ -1,0 +1,76 @@
+{
+  "name": "libreoffice",
+  "version": "still",
+  "description": "Free and open-source office suite (Writer, Calc, Impress, Draw, Math, Base)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://appimages.libreitalia.org/LibreOffice-still.standard-x86_64.AppImage",
+  "sha256": "69afbfe8af12fa547b5508d959e870ee16d243d9f0d936808561c0188279fa40",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.libreoffice.org",
+  "license": "MPL-2.0",
+  "executable": "LibreOffice-still.standard-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "LibreOffice",
+    "generic_name": "Office Suite",
+    "comment": "The free and open-source office suite",
+    "categories": [
+      "Office"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/libreoffice/18A303",
+  "optional_components": [
+    {
+      "name": "libreoffice-writer",
+      "label": "LibreOffice Writer",
+      "description": "Word processor",
+      "args": [
+        "--writer"
+      ]
+    },
+    {
+      "name": "libreoffice-calc",
+      "label": "LibreOffice Calc",
+      "description": "Spreadsheet editor",
+      "args": [
+        "--calc"
+      ]
+    },
+    {
+      "name": "libreoffice-impress",
+      "label": "LibreOffice Impress",
+      "description": "Presentation designer",
+      "args": [
+        "--impress"
+      ]
+    },
+    {
+      "name": "libreoffice-draw",
+      "label": "LibreOffice Draw",
+      "description": "Vector graphics & flowcharts",
+      "args": [
+        "--draw"
+      ]
+    },
+    {
+      "name": "libreoffice-math",
+      "label": "LibreOffice Math",
+      "description": "Formula editor",
+      "args": [
+        "--math"
+      ]
+    },
+    {
+      "name": "libreoffice-base",
+      "label": "LibreOffice Base",
+      "description": "Database manager",
+      "args": [
+        "--base"
+      ]
+    }
+  ]
+}
