@@ -1,0 +1,15 @@
+{
+  "name": "sober",
+  "version": "latest",
+  "description": "Run Roblox on Linux using an Android runtime compatibility layer (Flatpak)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "flatpak",
+  "download_url": "https://flathub.org/apps/org.vinegarhq.Sober",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dependencies": ["flatpak"],
+  "homepage": "https://sober.vinegarhq.org",
+  "license": "Proprietary",
+  "executable": "org.vinegarhq.Sober",
+  "install_notes": "Sober is officially distributed exclusively as a Flatpak (Flathub)."
+}

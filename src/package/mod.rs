@@ -14,6 +14,7 @@ use crate::utils::{Result, UniRepoError};
 pub enum PackageFormat {
     AppImage,
     Deb,
+    Flatpak,
     Rpm,
     Tar,
 }
@@ -23,6 +24,7 @@ impl fmt::Display for PackageFormat {
         match self {
             PackageFormat::AppImage => write!(f, "appimage"),
             PackageFormat::Deb => write!(f, "deb"),
+            PackageFormat::Flatpak => write!(f, "flatpak"),
             PackageFormat::Rpm => write!(f, "rpm"),
             PackageFormat::Tar => write!(f, "tar"),
         }
@@ -36,6 +38,7 @@ impl FromStr for PackageFormat {
         match s.to_ascii_lowercase().as_str() {
             "appimage" => Ok(PackageFormat::AppImage),
             "deb" => Ok(PackageFormat::Deb),
+            "flatpak" => Ok(PackageFormat::Flatpak),
             "rpm" => Ok(PackageFormat::Rpm),
             "tar" | "tar.gz" | "tar.xz" | "tar.zst" => Ok(PackageFormat::Tar),
             _ => Err(UniRepoError::ManifestValidation(format!(

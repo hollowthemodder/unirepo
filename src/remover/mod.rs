@@ -6,6 +6,8 @@ use std::path::{Path, PathBuf};
 use log::{debug, info, warn};
 
 use crate::database::Database;
+use crate::installer::flatpak::uninstall_flatpak;
+use crate::package::PackageFormat;
 use crate::utils::{confirm_action, Result, UniRepoError};
 
 /// Removes installed packages by deleting only files explicitly tracked in SQLite.
@@ -42,6 +44,9 @@ pub fn remove_packages(
         let label = format!("({}/{}) removing {}", idx + 1, total, pkg.name);
         print!("\r{label:<36} [------------------------]   0%");
         let _ = std::io::stdout().flush();
+        if pkg.format == PackageFormat::Flatpak {
+            uninstall_flatpak(&pkg.downloaded_file)?;
+        }
         remove_single(&pkg.name, &files, db, apps_base_dir)?;
         println!("\r{label:<36} [########################] 100%");
     }

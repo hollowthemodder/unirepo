@@ -1,6 +1,7 @@
 pub mod appimage;
 pub mod deb;
 pub mod deps;
+pub mod flatpak;
 
 use std::fs;
 use std::os::unix::fs::symlink;
@@ -12,6 +13,7 @@ use crate::database::{Database, InstalledPackage};
 use crate::desktop::DesktopPaths;
 use crate::installer::appimage::AppImageInstaller;
 use crate::installer::deb::DebInstaller;
+use crate::installer::flatpak::FlatpakInstaller;
 use crate::package::{PackageFormat, PackageManifest};
 use crate::repository::sync::download_file_with_progress;
 use crate::repository::RepositoryReader;
@@ -80,7 +82,11 @@ pub fn install_packages(
     }
 
     for m in &manifests {
-        deps::ensure_system_dependencies(&m.dependencies, &m.format, noconfirm)?;
+        let mut sys_deps = m.dependencies.clone();
+        if m.format == PackageFormat::Flatpak && !sys_deps.iter().any(|d| d == "flatpak") {
+            sys_deps.push("flatpak".into());
+        }
+        deps::ensure_system_dependencies(&sys_deps, &m.format, noconfirm)?;
     }
 
     println!(":: Retrieving packages...");
@@ -124,6 +130,12 @@ pub fn install_single(
 }
 
 fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Result<PathBuf> {
+    if manifest.format == PackageFormat::Flatpak {
+        let label = format!("{}-{} (flathub)", manifest.name, manifest.version);
+        println!("  {label:<34} [########################] 100.0%");
+        return Ok(PathBuf::from(&manifest.executable));
+    }
+
     let ext = match manifest.format {
         PackageFormat::AppImage => {
             if manifest.download_url.to_ascii_lowercase().ends_with(".zip") {
@@ -133,9 +145,9 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
             }
         }
         PackageFormat::Deb => "deb",
-        PackageFormat::Rpm | PackageFormat::Tar => {
+        PackageFormat::Flatpak | PackageFormat::Rpm | PackageFormat::Tar => {
             return Err(UniRepoError::NotImplemented(format!(
-                "Package format '{}' is not yet supported for installation",
+                "Package format '{}' is not yet supported for HTTP download",
                 manifest.format
             )));
         }
@@ -168,6 +180,7 @@ fn install_prepared(
     let installer: Box<dyn PackageInstaller> = match manifest.format {
         PackageFormat::AppImage => Box::new(AppImageInstaller),
         PackageFormat::Deb => Box::new(DebInstaller),
+        PackageFormat::Flatpak => Box::new(FlatpakInstaller),
         _ => unreachable!(),
     };
 

@@ -1,0 +1,15 @@
+{
+  "name": "vinegar",
+  "version": "latest",
+  "description": "Fast, minimal bootstrapper for Roblox Studio on Linux (Flatpak)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "flatpak",
+  "download_url": "https://flathub.org/apps/org.vinegarhq.Vinegar",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dependencies": ["flatpak"],
+  "homepage": "https://vinegarhq.org",
+  "license": "GPL-3.0",
+  "executable": "org.vinegarhq.Vinegar",
+  "install_notes": "For a non-Flatpak native build on Arch, install 'vinegar' from the AUR or build from https://github.com/vinegarhq/vinegar."
+}
