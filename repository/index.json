@@ -37,6 +37,27 @@
       "description": "Mod manager for Minecraft, World of Warcraft, and more",
       "format": "appimage",
       "architecture": "x86_64"
+    },
+    {
+      "name": "sober",
+      "version": "latest",
+      "description": "Run Roblox on Linux using an Android runtime compatibility layer (Flatpak)",
+      "format": "flatpak",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "vinegar",
+      "version": "latest",
+      "description": "Fast, minimal bootstrapper for Roblox Studio on Linux (Flatpak)",
+      "format": "flatpak",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "cinderdesktop",
+      "version": "1.0.0",
+      "description": "An agent playground, built for Linux",
+      "format": "tar",
+      "architecture": "x86_64"
     }
   ]
 }

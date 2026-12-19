@@ -2,6 +2,7 @@ pub mod appimage;
 pub mod deb;
 pub mod deps;
 pub mod flatpak;
+pub mod tar;
 
 use std::fs;
 use std::os::unix::fs::symlink;
@@ -14,6 +15,7 @@ use crate::desktop::DesktopPaths;
 use crate::installer::appimage::AppImageInstaller;
 use crate::installer::deb::DebInstaller;
 use crate::installer::flatpak::FlatpakInstaller;
+use crate::installer::tar::TarInstaller;
 use crate::package::{PackageFormat, PackageManifest};
 use crate::repository::sync::download_file_with_progress;
 use crate::repository::RepositoryReader;
@@ -145,7 +147,19 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
             }
         }
         PackageFormat::Deb => "deb",
-        PackageFormat::Flatpak | PackageFormat::Rpm | PackageFormat::Tar => {
+        PackageFormat::Tar => {
+            let lower = manifest.download_url.to_ascii_lowercase();
+            if lower.ends_with(".tar.xz") {
+                "tar.xz"
+            } else if lower.ends_with(".tar.zst") {
+                "tar.zst"
+            } else if lower.ends_with(".tar") {
+                "tar"
+            } else {
+                "tar.gz"
+            }
+        }
+        PackageFormat::Flatpak | PackageFormat::Rpm => {
             return Err(UniRepoError::NotImplemented(format!(
                 "Package format '{}' is not yet supported for HTTP download",
                 manifest.format
@@ -181,6 +195,7 @@ fn install_prepared(
         PackageFormat::AppImage => Box::new(AppImageInstaller),
         PackageFormat::Deb => Box::new(DebInstaller),
         PackageFormat::Flatpak => Box::new(FlatpakInstaller),
+        PackageFormat::Tar => Box::new(TarInstaller),
         _ => unreachable!(),
     };
 

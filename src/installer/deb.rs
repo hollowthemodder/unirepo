@@ -126,7 +126,7 @@ fn read_deb_members(deb_path: &Path) -> Result<(Option<DebMember>, Option<DebMem
     Ok((control, data))
 }
 
-fn open_tar_decoder<'a>(name: &str, bytes: &'a [u8]) -> Result<Box<dyn Read + 'a>> {
+pub(crate) fn open_tar_decoder<'a>(name: &str, bytes: &'a [u8]) -> Result<Box<dyn Read + 'a>> {
     let cursor = Cursor::new(bytes);
     if name.ends_with(".gz") {
         Ok(Box::new(GzDecoder::new(cursor)))
@@ -175,7 +175,7 @@ fn parse_control_tar(name: &str, bytes: &[u8]) -> Result<DebControlMeta> {
     Ok(meta)
 }
 
-fn collect_tar_targets(name: &str, bytes: &[u8], app_dir: &Path) -> Result<Vec<PathBuf>> {
+pub(crate) fn collect_tar_targets(name: &str, bytes: &[u8], app_dir: &Path) -> Result<Vec<PathBuf>> {
     let reader = open_tar_decoder(name, bytes)?;
     let mut tar = TarArchive::new(reader);
     let mut paths = Vec::new();
@@ -192,7 +192,7 @@ fn collect_tar_targets(name: &str, bytes: &[u8], app_dir: &Path) -> Result<Vec<P
     Ok(paths)
 }
 
-fn extract_data_tar(name: &str, bytes: &[u8], app_dir: &Path) -> Result<Vec<PathBuf>> {
+pub(crate) fn extract_data_tar(name: &str, bytes: &[u8], app_dir: &Path) -> Result<Vec<PathBuf>> {
     let reader = open_tar_decoder(name, bytes)?;
     let mut tar = TarArchive::new(reader);
     let mut extracted = Vec::new();

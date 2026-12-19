@@ -88,6 +88,18 @@ pub fn integrate_desktop_entry(
         }
     }
 
+    if icon_value.is_none() {
+        if let Some(app_dir) = exec_path.parent() {
+            for candidate in ["icon.png", "icon.svg", ".DirIcon"] {
+                let p = app_dir.join(candidate);
+                if p.exists() {
+                    icon_value = Some(p.to_string_lossy().into_owned());
+                    break;
+                }
+            }
+        }
+    }
+
     let desktop_meta = manifest.desktop_entry.clone().unwrap_or_default();
     let fallback_icon = if desktop_meta.terminal {
         "utilities-terminal"
