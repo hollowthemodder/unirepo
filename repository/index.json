@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "unirepo-official",
+  "updated_at": "2026-12-19T18:00:00Z",
+  "packages": [
+    {
+      "name": "stacher",
+      "version": "7.0.14",
+      "description": "Modern YouTube and media downloader powered by yt-dlp",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "spotiflac",
+      "version": "1.4.2",
+      "description": "Cross-platform lossless music metadata and archival utility",
+      "format": "deb",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "example-app",
+      "version": "1.0.0",
+      "description": "Reference AppImage application for UniRepo testing",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "neovim",
+      "version": "0.10.4",
+      "description": "Hyperextensible Vim-based text editor",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "curseforge",
+      "version": "1.285.2",
+      "description": "Mod manager for Minecraft, World of Warcraft, and more",
+      "format": "appimage",
+      "architecture": "x86_64"
+    }
+  ]
+}

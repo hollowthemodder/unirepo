@@ -1,0 +1,20 @@
+{
+  "name": "example-app",
+  "version": "1.0.0",
+  "description": "Reference AppImage application for UniRepo testing",
+  "maintainer": "UniRepo Team <dev@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://example.org/releases/example-app-1.0.0-x86_64.AppImage",
+  "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+  "dependencies": [],
+  "homepage": "https://example.org/example-app",
+  "license": "MIT",
+  "executable": "example-app-1.0.0-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Example App",
+    "comment": "Reference UniRepo application",
+    "categories": ["Utility"],
+    "terminal": false
+  }
+}

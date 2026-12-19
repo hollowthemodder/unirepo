@@ -1,0 +1,22 @@
+{
+  "name": "neovim",
+  "version": "0.10.4",
+  "description": "Hyperextensible Vim-based text editor",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/neovim/neovim/releases/download/v0.10.4/nvim-linux-x86_64.appimage",
+  "sha256": "d1b1488ef6a970dc3a2826b788d31d81b2f308ad42ef70ed62d35d0bf6189336",
+  "dependencies": ["fuse3"],
+  "homepage": "https://neovim.io",
+  "license": "Apache-2.0",
+  "executable": "nvim-linux-x86_64.appimage",
+  "desktop_entry": {
+    "name": "Neovim",
+    "generic_name": "Text Editor",
+    "comment": "Edit text files",
+    "categories": ["Utility", "TextEditor"],
+    "terminal": true
+  },
+  "icon_url": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/nvim.png"
+}

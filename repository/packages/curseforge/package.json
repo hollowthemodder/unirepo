@@ -1,0 +1,22 @@
+{
+  "name": "curseforge",
+  "version": "1.285.2",
+  "description": "Mod manager for Minecraft, World of Warcraft, and more",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://curseforge.overwolf.com/downloads/curseforge-latest-linux.zip",
+  "sha256": "92cc6b64b6347581c25931eca32af4a393c46c68c6436216aab5e5e3727f0121",
+  "dependencies": ["fuse3"],
+  "homepage": "https://www.curseforge.com/download/app",
+  "license": "Proprietary",
+  "executable": "CurseForge-1.285.2-27841.AppImage",
+  "desktop_entry": {
+    "name": "CurseForge",
+    "generic_name": "Mod Manager",
+    "comment": "Manage game mods and addons",
+    "categories": ["Game", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/curseforge/F16436"
+}

@@ -1,0 +1,211 @@
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use log::{debug, warn};
+
+use crate::package::PackageManifest;
+use crate::repository::sync::download_file;
+use crate::utils::Result;
+
+/// Target directories for `.desktop` launchers and application icons.
+#[derive(Debug, Clone)]
+pub struct DesktopPaths {
+    pub applications_dir: PathBuf,
+    pub icons_dir: PathBuf,
+}
+
+impl DesktopPaths {
+    /// Resolves XDG user directories (`~/.local/share/...`) or system directories (`/usr/share/...`)
+    /// when running with root privileges (`EUID == 0` / `HOME == /root`).
+    pub fn resolve() -> Self {
+        let data_root = if let Ok(xdg_data) = env::var("XDG_DATA_HOME") {
+            if !xdg_data.is_empty() {
+                PathBuf::from(xdg_data)
+            } else {
+                Self::default_data_root()
+            }
+        } else {
+            Self::default_data_root()
+        };
+
+        Self {
+            applications_dir: data_root.join("applications"),
+            icons_dir: data_root.join("icons/hicolor/256x256/apps"),
+        }
+    }
+
+    fn default_data_root() -> PathBuf {
+        if let Ok(home) = env::var("HOME") {
+            if !home.is_empty() && home != "/root" {
+                return PathBuf::from(home).join(".local/share");
+            }
+        }
+        PathBuf::from("/usr/share")
+    }
+}
+
+/// Generates a `.desktop` launcher (and downloads the icon if `icon_url` is set)
+/// for `manifest` with executable at `exec_path`.
+/// Returns all created file paths so they can be tracked in SQLite.
+pub fn integrate_desktop_entry(
+    manifest: &PackageManifest,
+    exec_path: &Path,
+    paths: &DesktopPaths,
+) -> Result<Vec<PathBuf>> {
+    let mut created_files = Vec::new();
+    let icon_base_name = format!("unirepo-{}", manifest.name);
+    let mut icon_value: Option<String> = None;
+
+    if let Some(icon_url) = &manifest.icon_url {
+        let tmp_icon = paths.icons_dir.join(format!("{icon_base_name}.tmp"));
+        match download_file(icon_url, &tmp_icon) {
+            Ok(()) => {
+                let ext = detect_image_extension(&tmp_icon, icon_url);
+                let final_icon = if ext == "svg" {
+                    paths
+                        .icons_dir
+                        .parent()
+                        .and_then(|p| p.parent())
+                        .map(|hicolor| hicolor.join("scalable/apps"))
+                        .unwrap_or_else(|| paths.icons_dir.clone())
+                        .join(format!("{icon_base_name}.svg"))
+                } else {
+                    paths.icons_dir.join(format!("{icon_base_name}.{ext}"))
+                };
+                if let Some(parent) = final_icon.parent() {
+                    fs::create_dir_all(parent)?;
+                }
+                fs::rename(&tmp_icon, &final_icon)?;
+                debug!("Installed icon to '{}'", final_icon.display());
+                icon_value = Some(final_icon.to_string_lossy().into_owned());
+                created_files.push(final_icon);
+            }
+            Err(e) => {
+                let _ = fs::remove_file(&tmp_icon);
+                warn!("Could not download icon from '{icon_url}': {e}");
+            }
+        }
+    }
+
+    let desktop_meta = manifest.desktop_entry.clone().unwrap_or_default();
+    let fallback_icon = if desktop_meta.terminal {
+        "utilities-terminal"
+    } else {
+        "application-x-executable"
+    };
+    let icon_field = icon_value.as_deref().unwrap_or(fallback_icon);
+    let display_name = desktop_meta
+        .name
+        .unwrap_or_else(|| manifest.name.clone());
+    let comment = desktop_meta
+        .comment
+        .unwrap_or_else(|| manifest.description.clone());
+    let categories = if desktop_meta.categories.is_empty() {
+        "Utility;".to_string()
+    } else {
+        format!("{};", desktop_meta.categories.join(";"))
+    };
+
+    let mut content = String::new();
+    content.push_str("[Desktop Entry]\n");
+    content.push_str("Type=Application\n");
+    content.push_str(&format!("Name={display_name}\n"));
+    if let Some(generic) = desktop_meta.generic_name {
+        content.push_str(&format!("GenericName={generic}\n"));
+    }
+    content.push_str(&format!("Comment={comment}\n"));
+    content.push_str(&format!("Exec=\"{}\"\n", exec_path.display()));
+    content.push_str(&format!("Icon={icon_field}\n"));
+    content.push_str(&format!("Terminal={}\n", desktop_meta.terminal));
+    content.push_str(&format!("Categories={categories}\n"));
+    if !desktop_meta.mime_types.is_empty() {
+        content.push_str(&format!("MimeType={};\n", desktop_meta.mime_types.join(";")));
+    }
+    if let Some(wm_class) = desktop_meta.startup_wm_class {
+        content.push_str(&format!("StartupWMClass={wm_class}\n"));
+    }
+
+    fs::create_dir_all(&paths.applications_dir)?;
+    let desktop_path = paths
+        .applications_dir
+        .join(format!("unirepo-{}.desktop", manifest.name));
+    fs::write(&desktop_path, content)?;
+    debug!("Created desktop entry '{}'", desktop_path.display());
+    created_files.push(desktop_path);
+
+    Ok(created_files)
+}
+
+fn detect_image_extension(file_path: &Path, url: &str) -> &'static str {
+    if let Ok(bytes) = fs::read(file_path) {
+        if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
+            return "png";
+        }
+        if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
+            return "jpg";
+        }
+        let head = String::from_utf8_lossy(&bytes[..bytes.len().min(256)]).to_ascii_lowercase();
+        if head.contains("<svg") || head.contains("<?xml") {
+            return "svg";
+        }
+    }
+    let lower = url.to_ascii_lowercase();
+    if lower.ends_with(".svg") {
+        "svg"
+    } else if lower.ends_with(".jpg") || lower.ends_with(".jpeg") {
+        "jpg"
+    } else {
+        "png"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::package::{DesktopEntryInfo, PackageFormat};
+    use tempfile::TempDir;
+
+    #[test]
+    fn generates_desktop_entry_without_icon() {
+        let tmp = TempDir::new().unwrap();
+        let paths = DesktopPaths {
+            applications_dir: tmp.path().join("applications"),
+            icons_dir: tmp.path().join("icons"),
+        };
+
+        let manifest = PackageManifest {
+            name: "demo-app".into(),
+            version: "1.0.0".into(),
+            description: "Demo application".into(),
+            maintainer: "UniRepo <dev@unirepo.org>".into(),
+            architecture: "x86_64".into(),
+            format: PackageFormat::AppImage,
+            download_url: "https://example.org/demo.AppImage".into(),
+            sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855".into(),
+            dependencies: vec![],
+            homepage: None,
+            license: None,
+            executable: "demo.AppImage".into(),
+            desktop_entry: Some(DesktopEntryInfo {
+                name: Some("Demo App".into()),
+                generic_name: None,
+                comment: Some("Runs demo".into()),
+                categories: vec!["Utility".into()],
+                terminal: false,
+                mime_types: vec![],
+                startup_wm_class: None,
+            }),
+            icon_url: None,
+            install_notes: None,
+        };
+
+        let exec_path = Path::new("/opt/unirepo/apps/demo-app/demo.AppImage");
+        let files = integrate_desktop_entry(&manifest, exec_path, &paths).unwrap();
+        assert_eq!(files.len(), 1);
+        let text = fs::read_to_string(&files[0]).unwrap();
+        assert!(text.contains("Name=Demo App"));
+        assert!(text.contains("Exec=\"/opt/unirepo/apps/demo-app/demo.AppImage\""));
+        assert!(text.contains("Icon=application-x-executable"));
+    }
+}
