@@ -94,34 +94,24 @@ fn run() -> Result<()> {
         Command::SyncSearch { query } => {
             let repo = RepositoryReader::open(&repo_dir)?;
             let db = Database::open(&db_path).ok();
-            let matches = repo.search(&query);
+            let matches = if query.is_empty() {
+                repo.index().packages.iter().collect()
+            } else {
+                repo.search(&query)
+            };
             if matches.is_empty() {
                 println!("No packages matching '{query}' found.");
             } else {
-                for entry in matches {
-                    let installed_tag = db
-                        .as_ref()
-                        .and_then(|d| d.get_package(&entry.name).ok().flatten())
-                        .map(|p| {
-                            if p.version == entry.version {
-                                " [installed]".to_string()
-                            } else {
-                                format!(" [installed: {}]", p.version)
-                            }
-                        })
-                        .unwrap_or_default();
-                    println!(
-                        "{}/{} {} ({} / {}){}\n    {}",
-                        repo.index().name,
-                        entry.name,
-                        entry.version,
-                        entry.format,
-                        entry.architecture,
-                        installed_tag,
-                        entry.description
-                    );
-                }
+                print_repo_entries(repo.index().name.as_str(), &matches, db.as_ref());
             }
+        }
+        Command::SyncList => {
+            let repo = RepositoryReader::open(&repo_dir)?;
+            let db = Database::open(&db_path).ok();
+            let mut entries: Vec<_> = repo.index().packages.iter().collect();
+            entries.sort_by(|a, b| a.name.cmp(&b.name));
+            print_repo_entries(repo.index().name.as_str(), &entries, db.as_ref());
+            println!("\n:: {} packages available.", entries.len());
         }
         Command::SyncInfo { packages } => {
             let repo = RepositoryReader::open(&repo_dir)?;
@@ -244,6 +234,35 @@ fn run() -> Result<()> {
     }
 
     Ok(())
+}
+
+fn print_repo_entries(
+    repo_name: &str,
+    entries: &[&crate::repository::IndexEntry],
+    db: Option<&Database>,
+) {
+    for entry in entries {
+        let installed_tag = db
+            .and_then(|d| d.get_package(&entry.name).ok().flatten())
+            .map(|p| {
+                if p.version == entry.version {
+                    " [installed]".to_string()
+                } else {
+                    format!(" [installed: {}]", p.version)
+                }
+            })
+            .unwrap_or_default();
+        println!(
+            "{}/{} {} ({} / {}){}\n    {}",
+            repo_name,
+            entry.name,
+            entry.version,
+            entry.format,
+            entry.architecture,
+            installed_tag,
+            entry.description
+        );
+    }
 }
 
 fn main() {

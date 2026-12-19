@@ -25,8 +25,9 @@ unirepo -Sy
 # Synchronize repository metadata
 unirepo -Sy
 
-# Search packages
+# Search packages (or omit query to list all)
 unirepo -Ss <query>
+unirepo -Sl
 
 # Display package details
 unirepo -Si <package>

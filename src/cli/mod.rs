@@ -26,7 +26,7 @@ pub struct Cli {
     #[arg(short = 'i', long = "info", action = ArgAction::SetTrue)]
     pub info: bool,
 
-    /// List files owned by an installed package (with -Q)
+    /// List files owned by an installed package (with -Q), or all repo packages (with -S)
     #[arg(short = 'l', long = "list", action = ArgAction::SetTrue)]
     pub list: bool,
 
@@ -96,8 +96,10 @@ pub enum Command {
         refresh: bool,
         packages: Vec<String>,
     },
-    /// `-Ss <query...>`
+    /// `-Ss [query...]`
     SyncSearch { query: String },
+    /// `-Sl`
+    SyncList,
     /// `-Si <package...>`
     SyncInfo { packages: Vec<String> },
     /// `-Syu`
@@ -122,16 +124,9 @@ impl Cli {
     pub fn into_command(self) -> Result<Command> {
         if self.operation.sync {
             if self.list {
-                return Err(UniRepoError::Cli(
-                    "Flag -l/--list is only valid with -Q/--query".into(),
-                ));
+                return Ok(Command::SyncList);
             }
             if self.search {
-                if self.targets.is_empty() {
-                    return Err(UniRepoError::Cli(
-                        "Search (-Ss) requires at least one query term".into(),
-                    ));
-                }
                 return Ok(Command::SyncSearch {
                     query: self.targets.join(" "),
                 });
@@ -322,10 +317,23 @@ mod tests {
 
     #[test]
     fn reject_invalid_combinations() {
-        assert!(parse(&["unirepo", "-Ss"]).is_err());
         assert!(parse(&["unirepo", "-Si"]).is_err());
-        assert!(parse(&["unirepo", "-Sl", "foo"]).is_err());
         assert!(parse(&["unirepo", "-R"]).is_err());
         assert!(parse(&["unirepo", "-Qil", "foo"]).is_err());
+    }
+
+    #[test]
+    fn parse_sync_list_and_empty_search() {
+        assert_eq!(parse(&["unirepo", "-Sl"]).unwrap(), Command::SyncList);
+        assert_eq!(
+            parse(&["unirepo", "--sync", "--list"]).unwrap(),
+            Command::SyncList
+        );
+        assert_eq!(
+            parse(&["unirepo", "-Ss"]).unwrap(),
+            Command::SyncSearch {
+                query: String::new()
+            }
+        );
     }
 }
