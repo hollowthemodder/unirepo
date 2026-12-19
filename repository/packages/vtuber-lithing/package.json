@@ -1,0 +1,21 @@
+{
+  "name": "vtuber-lithing",
+  "version": "1.1.1",
+  "description": "Lightweight open-source VTuber and PNGTuber application for Linux",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/Happyuky7/Vtuber-Lithing/releases/download/v1.1.1/Vtuber-Lithing_1.1.1_amd64.AppImage",
+  "sha256": "ab0d9c76cc2177ca8b2bfb1c378b86267b2296c89ffc17966d20e6c1863572e7",
+  "dependencies": ["fuse3"],
+  "homepage": "https://github.com/Happyuky7/Vtuber-Lithing",
+  "license": "MIT",
+  "executable": "Vtuber-Lithing_1.1.1_amd64.AppImage",
+  "desktop_entry": {
+    "name": "Vtuber-Lithing",
+    "generic_name": "VTuber / PNGTuber",
+    "comment": "Lightweight VTuber and PNGTuber application",
+    "categories": ["AudioVideo", "Utility"],
+    "terminal": false
+  }
+}

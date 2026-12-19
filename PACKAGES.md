@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **22 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **23 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ UniRepo currently tracks **22 packages** in the default repository (`hollowthemo
 | `stacher` | `7.0.14` | `appimage` | `x86_64` | Modern YouTube and media downloader powered by yt-dlp |
 | `vinegar` | `latest` | `flatpak` | `x86_64` | Fast, minimal bootstrapper for Roblox Studio on Linux (Flatpak) |
 | `vscodium` | `1.143.17232` | `deb` | `x86_64` | Community-driven, freely-licensed binary distribution of VS Code |
+| `vtuber-lithing` | `1.1.1` | `appimage` | `x86_64` | Lightweight open-source VTuber and PNGTuber application for Linux |
 | `zen-browser` | `1.27.1` | `appimage` | `x86_64` | Privacy-focused, customizable Firefox-based web browser |
 
 ## Install a package
