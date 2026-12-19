@@ -64,8 +64,21 @@ fn resolve_bin_dir(cli_bin_dir: Option<PathBuf>, user_bin: bool) -> PathBuf {
     default_bin_dir()
 }
 
+fn resolve_sync_dest_dir(cli_repo: Option<PathBuf>) -> PathBuf {
+    if let Some(dir) = cli_repo {
+        return dir;
+    }
+    if let Ok(env_dir) = std::env::var("UNIREPO_REPO_DIR") {
+        if !env_dir.is_empty() {
+            return PathBuf::from(env_dir);
+        }
+    }
+    default_repo_dir()
+}
+
 fn run() -> Result<()> {
     let cli = Cli::parse();
+    let sync_dir = resolve_sync_dest_dir(cli.repo_dir.clone());
     let repo_dir = resolve_repo_dir(cli.repo_dir.clone());
     let repo_url = cli.repo_url.clone().unwrap_or_else(default_repo_url);
     let db_path = cli.db_path.clone().unwrap_or_else(default_db_path);
@@ -118,15 +131,18 @@ fn run() -> Result<()> {
             }
         }
         Command::SyncInstall { refresh, packages } => {
-            if refresh {
-                let idx = sync_repository(&repo_url, &repo_dir)?;
+            let active_repo = if refresh {
+                let idx = sync_repository(&repo_url, &sync_dir)?;
                 println!(
                     "Synchronized '{}' ({} packages).",
                     idx.name,
                     idx.packages.len()
                 );
-            }
-            let repo = RepositoryReader::open(&repo_dir)?;
+                &sync_dir
+            } else {
+                &repo_dir
+            };
+            let repo = RepositoryReader::open(active_repo)?;
             let mut db = Database::open(&db_path)?;
             let ctx = InstallContext {
                 apps_base_dir,
@@ -139,8 +155,9 @@ fn run() -> Result<()> {
         }
         Command::SyncUpgrade { refresh, packages } => {
             let mut db = Database::open(&db_path)?;
+            let active_repo = if refresh { &sync_dir } else { &repo_dir };
             let source_repo = if !refresh {
-                RepositoryReader::open(&repo_dir)
+                RepositoryReader::open(active_repo)
                     .map(|r| r.index().name.clone())
                     .unwrap_or_else(|_| "unirepo".to_string())
             } else {
@@ -157,19 +174,19 @@ fn run() -> Result<()> {
                 refresh,
                 &packages,
                 &repo_url,
-                &repo_dir,
+                active_repo,
                 &mut db,
                 &ctx,
                 noconfirm,
             )?;
         }
         Command::SyncRefresh => {
-            let idx = sync_repository(&repo_url, &repo_dir)?;
+            let idx = sync_repository(&repo_url, &sync_dir)?;
             println!(
                 "Synchronized repository '{}' ({} packages) into '{}'.",
                 idx.name,
                 idx.packages.len(),
-                repo_dir.display()
+                sync_dir.display()
             );
         }
         Command::Remove { packages } => {

@@ -1,7 +1,7 @@
 {
   "name": "cinderdesktop",
   "version": "1.0.0",
-  "description": "An agent playground, built for Linux",
+  "description": "Cinder Desktop - An agent playground, built for Linux",
   "maintainer": "hollowthemodder",
   "architecture": "x86_64",
   "format": "tar",

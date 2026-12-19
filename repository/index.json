@@ -55,7 +55,7 @@
     {
       "name": "cinderdesktop",
       "version": "1.0.0",
-      "description": "An agent playground, built for Linux",
+      "description": "Cinder Desktop - An agent playground, built for Linux",
       "format": "tar",
       "architecture": "x86_64"
     }
