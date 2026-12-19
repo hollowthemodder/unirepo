@@ -1,0 +1,25 @@
+{
+  "name": "microsoft-edge",
+  "version": "159.0.4402.72-1",
+  "description": "Fast and secure web browser by Microsoft",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_159.0.4402.72-1_amd64.deb",
+  "sha256": "1cb6ff43d6bb9cb388353a1bc905a04c758bcb22a82aae6e7f1cef5ed8e159ea",
+  "dependencies": [],
+  "homepage": "https://www.microsoft.com/edge",
+  "license": "Proprietary",
+  "executable": "opt/microsoft/msedge/msedge",
+  "desktop_entry": {
+    "name": "Microsoft Edge",
+    "generic_name": "Web Browser",
+    "comment": "Access the Internet",
+    "categories": [
+      "Network",
+      "WebBrowser"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/microsoftedge/0078D7"
+}

@@ -1,12 +1,12 @@
 {
   "name": "cinderdesktop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Cinder Desktop - An agent playground, built for Linux",
   "maintainer": "hollowthemodder",
   "architecture": "x86_64",
   "format": "tar",
-  "download_url": "https://github.com/hollowthemodder/CinderDesktop-Linux/releases/download/1.1.0/CinderCode-linux-x64.tar.gz",
-  "sha256": "869490d0cf010b0e945ef722a4798dfbb1e356742890815ec640f4bbbaeab8f1",
+  "download_url": "https://github.com/hollowthemodder/CinderDesktop-Linux/releases/download/1.2.0/CinderCode-linux-x64.tar.gz",
+  "sha256": "83ce35bc89e2e6ce08c9206727e7295a6f458db93e8a49860fff9cfb0ec1c0da",
   "dependencies": [],
   "homepage": "https://github.com/hollowthemodder/CinderDesktop-Linux",
   "license": "GPL-3.0",
@@ -15,7 +15,10 @@
     "name": "Cinder Desktop",
     "generic_name": "Agent Playground",
     "comment": "An agent playground, built for Linux",
-    "categories": ["Development", "Utility"],
+    "categories": [
+      "Development",
+      "Utility"
+    ],
     "terminal": false
   }
 }

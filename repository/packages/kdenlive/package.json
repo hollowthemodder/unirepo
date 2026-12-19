@@ -1,0 +1,27 @@
+{
+  "name": "kdenlive",
+  "version": "26.12.0",
+  "description": "Free and open-source non-linear video editor by KDE",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://download.kde.org/stable/kdenlive/26.12/linux/kdenlive-26.12.0-x86_64.AppImage",
+  "sha256": "a0efae4698e10fff8dbbeba62c233ef0a401274ead6f66d09a205a014d32ae94",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://kdenlive.org",
+  "license": "GPL-3.0",
+  "executable": "kdenlive-26.12.0-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "Kdenlive",
+    "generic_name": "Video Editor",
+    "comment": "Nonlinear video editor for KDE",
+    "categories": [
+      "AudioVideo",
+      "Video"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/kdenlive/527EB2"
+}

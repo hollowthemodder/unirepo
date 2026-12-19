@@ -1,0 +1,24 @@
+{
+  "name": "steam",
+  "version": "latest",
+  "description": "Digital distribution platform for PC gaming by Valve",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://repo.steampowered.com/steam/archive/precise/steam_latest.deb",
+  "sha256": "765aba9a0ed339a50226ceb614fcc9879a991ba184098bc8de920efb12c714a4",
+  "dependencies": [],
+  "homepage": "https://store.steampowered.com",
+  "license": "Proprietary",
+  "executable": "usr/bin/steam",
+  "desktop_entry": {
+    "name": "Steam",
+    "generic_name": "Game Launcher",
+    "comment": "Application for managing and playing games on Steam",
+    "categories": [
+      "Game"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/steam/000000"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "google-chrome",
+  "version": "latest",
+  "description": "Fast, secure web browser built by Google",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "deb",
+  "download_url": "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb",
+  "sha256": "41145cd1d7b45a1e6138cb5dd57af3ceadd500693c011638c9befc8be8cede84",
+  "dependencies": [],
+  "homepage": "https://www.google.com/chrome/",
+  "license": "Proprietary",
+  "executable": "opt/google/chrome/chrome",
+  "desktop_entry": {
+    "name": "Google Chrome",
+    "generic_name": "Web Browser",
+    "comment": "Access the Internet",
+    "categories": [
+      "Network",
+      "WebBrowser"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/googlechrome/4285F4"
+}
