@@ -113,6 +113,29 @@ fn run() -> Result<()> {
             print_repo_entries(repo.index().name.as_str(), &entries, db.as_ref());
             println!("\n:: {} packages available.", entries.len());
         }
+        Command::SyncClean => {
+            let dl = downloads_dir();
+            if !dl.exists() {
+                println!("Cache directory is already empty.");
+            } else {
+                let mut count = 0usize;
+                let mut freed = 0u64;
+                for entry in std::fs::read_dir(&dl)? {
+                    let entry = entry?;
+                    let meta = entry.metadata()?;
+                    if meta.is_file() {
+                        freed += meta.len();
+                        std::fs::remove_file(entry.path())?;
+                        count += 1;
+                    }
+                }
+                println!(
+                    ":: Cleaned {} cached archive(s) ({:.2} MiB freed).",
+                    count,
+                    freed as f64 / (1024.0 * 1024.0)
+                );
+            }
+        }
         Command::SyncInfo { packages } => {
             let repo = RepositoryReader::open(&repo_dir)?;
             for pkg_name in packages {
@@ -241,27 +264,48 @@ fn print_repo_entries(
     entries: &[&crate::repository::IndexEntry],
     db: Option<&Database>,
 ) {
+    use std::io::IsTerminal;
+    let color = std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none();
     for entry in entries {
         let installed_tag = db
             .and_then(|d| d.get_package(&entry.name).ok().flatten())
             .map(|p| {
                 if p.version == entry.version {
-                    " [installed]".to_string()
+                    if color {
+                        " \x1b[1;32m[installed]\x1b[0m".to_string()
+                    } else {
+                        " [installed]".to_string()
+                    }
+                } else if color {
+                    format!(" \x1b[1;33m[installed: {}]\x1b[0m", p.version)
                 } else {
                     format!(" [installed: {}]", p.version)
                 }
             })
             .unwrap_or_default();
-        println!(
-            "{}/{} {} ({} / {}){}\n    {}",
-            repo_name,
-            entry.name,
-            entry.version,
-            entry.format,
-            entry.architecture,
-            installed_tag,
-            entry.description
-        );
+        if color {
+            println!(
+                "\x1b[1;36m{}/\x1b[1;37m{}\x1b[0m \x1b[1;32m{}\x1b[0m ({} / {}){}\n    {}",
+                repo_name,
+                entry.name,
+                entry.version,
+                entry.format,
+                entry.architecture,
+                installed_tag,
+                entry.description
+            );
+        } else {
+            println!(
+                "{}/{} {} ({} / {}){}\n    {}",
+                repo_name,
+                entry.name,
+                entry.version,
+                entry.format,
+                entry.architecture,
+                installed_tag,
+                entry.description
+            );
+        }
     }
 }
 

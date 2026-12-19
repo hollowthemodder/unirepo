@@ -101,6 +101,7 @@ pub fn install_packages(
     }
 
     println!(":: Processing package changes...");
+    ensure_sudo_cached_if_needed(&ctx.bin_dir)?;
     for (idx, (manifest, download_dest)) in manifests.iter().zip(downloaded_paths.iter()).enumerate()
     {
         let selected_components = prompt_optional_components(manifest, noconfirm)?;
@@ -159,9 +160,9 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
         PackageFormat::Rpm => "rpm",
         PackageFormat::Tar => {
             let lower = manifest.download_url.to_ascii_lowercase();
-            if lower.ends_with(".tar.xz") {
+            if lower.ends_with(".tar.xz") || lower.ends_with(".txz") {
                 "tar.xz"
-            } else if lower.ends_with(".tar.zst") {
+            } else if lower.ends_with(".tar.zst") || lower.ends_with(".tzst") {
                 "tar.zst"
             } else if lower.ends_with(".tar") {
                 "tar"
@@ -523,8 +524,29 @@ pub fn link_executable(
     Ok(link_path)
 }
 
+fn ensure_sudo_cached_if_needed(bin_dir: &Path) -> Result<()> {
+    let probe = if bin_dir.exists() {
+        bin_dir.to_path_buf()
+    } else if let Some(p) = bin_dir.parent().filter(|p| p.exists()) {
+        p.to_path_buf()
+    } else {
+        return Ok(());
+    };
+    let test_file = probe.join(".unirepo-bin-probe");
+    if let Ok(_) = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&test_file)
+    {
+        let _ = fs::remove_file(&test_file);
+        return Ok(());
+    }
+    // Prompt once cleanly on its own line before progress bars start
+    let _ = std::process::Command::new("sudo").arg("-v").status()?;
+    Ok(())
+}
+
 fn sudo_link(exec_path: &Path, link_path: &Path) -> Result<()> {
-    println!();
     let status = std::process::Command::new("sudo")
         .args(["ln", "-sf"])
         .arg(exec_path)

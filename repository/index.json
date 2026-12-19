@@ -324,6 +324,27 @@
       "description": "Flash OS images to SD cards and USB drives safely and easily",
       "format": "deb",
       "architecture": "x86_64"
+    },
+    {
+      "name": "gimp",
+      "version": "3.0.8",
+      "description": "GNU Image Manipulation Program - Free and open-source image editor",
+      "format": "appimage",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "kitty",
+      "version": "0.51.1",
+      "description": "Fast, feature-rich, GPU-based terminal emulator",
+      "format": "tar",
+      "architecture": "x86_64"
+    },
+    {
+      "name": "vlc",
+      "version": "latest",
+      "description": "Free and open-source cross-platform multimedia player (Flatpak)",
+      "format": "flatpak",
+      "architecture": "x86_64"
     }
   ]
 }

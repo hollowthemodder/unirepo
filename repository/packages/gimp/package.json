@@ -1,0 +1,27 @@
+{
+  "name": "gimp",
+  "version": "3.0.8",
+  "description": "GNU Image Manipulation Program - Free and open-source image editor",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://download.gimp.org/gimp/v3.0/linux/GIMP-3.0.8-x86_64.AppImage",
+  "sha256": "d19a8f83e06f9ec6a00927d895b822c7c8490ec19a6cb9f369498fdfdbcbea34",
+  "dependencies": [
+    "fuse3"
+  ],
+  "homepage": "https://www.gimp.org",
+  "license": "GPL-3.0",
+  "executable": "GIMP-3.0.8-x86_64.AppImage",
+  "desktop_entry": {
+    "name": "GIMP",
+    "generic_name": "Image Editor",
+    "comment": "Create images and edit photographs",
+    "categories": [
+      "Graphics",
+      "2DGraphics"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/gimp/5C5543"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "kitty",
+  "version": "0.51.1",
+  "description": "Fast, feature-rich, GPU-based terminal emulator",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "tar",
+  "download_url": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1-x86_64.txz",
+  "sha256": "d309be978f017dbdcccae175d281092fefe7c8bc64478fa620581604ab0b53c0",
+  "dependencies": [],
+  "homepage": "https://sw.kovidgoyal.net/kitty/",
+  "license": "GPL-3.0",
+  "executable": "bin/kitty",
+  "desktop_entry": {
+    "name": "kitty",
+    "generic_name": "Terminal Emulator",
+    "comment": "Fast, feature-rich, GPU based terminal",
+    "categories": [
+      "System",
+      "TerminalEmulator"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/kitty/000000"
+}

@@ -50,7 +50,7 @@ unirepo -R <package>
 
 ## Packages
 
-There are currently **46 packages** available in the default repository — see [PACKAGES.md](PACKAGES.md) for the full list (AppImages, `.deb`, `.tar.*`, and Flatpak).
+There are currently **49 packages** available in the default repository — see [PACKAGES.md](PACKAGES.md) for the full list (AppImages, `.deb`, `.tar.*`, and Flatpak).
 
 ## Custom Repositories
 

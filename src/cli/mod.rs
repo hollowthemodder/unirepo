@@ -38,6 +38,10 @@ pub struct Cli {
     #[arg(short = 'u', long = "sysupgrade", action = ArgAction::SetTrue)]
     pub sysupgrade: bool,
 
+    /// Clean cached package downloads (with -S)
+    #[arg(short = 'c', long = "clean", action = ArgAction::SetTrue)]
+    pub clean: bool,
+
     /// Override the local repository directory
     #[arg(long = "repo", value_name = "DIR")]
     pub repo_dir: Option<PathBuf>,
@@ -100,6 +104,8 @@ pub enum Command {
     SyncSearch { query: String },
     /// `-Sl`
     SyncList,
+    /// `-Sc`
+    SyncClean,
     /// `-Si <package...>`
     SyncInfo { packages: Vec<String> },
     /// `-Syu`
@@ -123,6 +129,9 @@ impl Cli {
     /// Validates flag combinations and converts parsed CLI arguments into a [`Command`].
     pub fn into_command(self) -> Result<Command> {
         if self.operation.sync {
+            if self.clean {
+                return Ok(Command::SyncClean);
+            }
             if self.list {
                 return Ok(Command::SyncList);
             }

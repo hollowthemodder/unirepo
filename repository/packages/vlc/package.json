@@ -1,0 +1,27 @@
+{
+  "name": "vlc",
+  "version": "latest",
+  "description": "Free and open-source cross-platform multimedia player (Flatpak)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "flatpak",
+  "download_url": "https://flathub.org/apps/org.videolan.VLC",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dependencies": [
+    "flatpak"
+  ],
+  "homepage": "https://www.videolan.org/vlc/",
+  "license": "GPL-2.0",
+  "executable": "org.videolan.VLC",
+  "desktop_entry": {
+    "name": "VLC media player",
+    "generic_name": "Media Player",
+    "comment": "Read, capture, broadcast your multimedia streams",
+    "categories": [
+      "AudioVideo",
+      "Player"
+    ],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/vlcmediaplayer/FF8800"
+}

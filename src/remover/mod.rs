@@ -71,7 +71,14 @@ pub fn remove_single(
             Ok(_) => {
                 if let Err(e) = fs::remove_file(&path) {
                     if e.kind() == ErrorKind::PermissionDenied {
-                        println!();
+                        let needs_prompt = !std::process::Command::new("sudo")
+                            .args(["-n", "true"])
+                            .output()
+                            .map(|o| o.status.success())
+                            .unwrap_or(false);
+                        if needs_prompt {
+                            println!();
+                        }
                         let status = std::process::Command::new("sudo")
                             .args(["rm", "-f"])
                             .arg(&path)

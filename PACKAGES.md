@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **46 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **49 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -23,10 +23,12 @@ UniRepo currently tracks **46 packages** in the default repository (`hollowthemo
 | `example-app` | `1.0.0` | `appimage` | `x86_64` | Reference AppImage application for UniRepo testing |
 | `fastfetch` | `2.73.1` | `deb` | `x86_64` | Fast, customizable neofetch-like system information tool |
 | `fd` | `10.5.2` | `deb` | `x86_64` | Simple, fast, and user-friendly alternative to find |
+| `gimp` | `3.0.8` | `appimage` | `x86_64` | GNU Image Manipulation Program - Free and open-source image editor |
 | `google-chrome` | `latest` | `deb` | `x86_64` | Fast, secure web browser built by Google |
 | `inkscape` | `1.4` | `appimage` | `x86_64` | Professional vector graphics editor |
 | `kdenlive` | `26.12.0` | `appimage` | `x86_64` | Free and open-source non-linear video editor by KDE |
 | `keepassxc` | `2.8.0` | `appimage` | `x86_64` | Cross-platform community-driven port of KeePass Password Safe |
+| `kitty` | `0.51.1` | `tar` | `x86_64` | Fast, feature-rich, GPU-based terminal emulator |
 | `krita` | `6.0.5` | `appimage` | `x86_64` | Professional free and open-source digital painting application |
 | `libreoffice` | `still` | `appimage` | `x86_64` | Free and open-source office suite (Writer, Calc, Impress, Draw, Math, Base) |
 | `linusware` | `latest` | `appimage` | `x86_64` | LinusWare launcher (lwlauncher) for Linux |
@@ -47,6 +49,7 @@ UniRepo currently tracks **46 packages** in the default repository (`hollowthemo
 | `standard-notes` | `3.203.0` | `appimage` | `x86_64` | End-to-end encrypted notes app for digitalists and professionals |
 | `steam` | `latest` | `deb` | `x86_64` | Digital distribution platform for PC gaming by Valve |
 | `vinegar` | `latest` | `flatpak` | `x86_64` | Fast, minimal bootstrapper for Roblox Studio on Linux (Flatpak) |
+| `vlc` | `latest` | `flatpak` | `x86_64` | Free and open-source cross-platform multimedia player (Flatpak) |
 | `vscodium` | `1.143.17232` | `deb` | `x86_64` | Community-driven, freely-licensed binary distribution of VS Code |
 | `vtuber-lithing` | `1.1.1` | `appimage` | `x86_64` | Lightweight open-source VTuber and PNGTuber application for Linux |
 | `zen-browser` | `1.27.1` | `appimage` | `x86_64` | Privacy-focused, customizable Firefox-based web browser |
