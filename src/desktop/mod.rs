@@ -77,6 +77,9 @@ pub fn integrate_desktop_entry(
                     fs::create_dir_all(parent)?;
                 }
                 fs::rename(&tmp_icon, &final_icon)?;
+                if ext == "svg" {
+                    normalize_svg_dimensions(&final_icon);
+                }
                 debug!("Installed icon to '{}'", final_icon.display());
                 icon_value = Some(final_icon.to_string_lossy().into_owned());
                 created_files.push(final_icon);
@@ -145,8 +148,32 @@ pub fn integrate_desktop_entry(
     fs::write(&desktop_path, content)?;
     debug!("Created desktop entry '{}'", desktop_path.display());
     created_files.push(desktop_path);
+    refresh_desktop_caches(paths);
 
     Ok(created_files)
+}
+
+/// Triggers desktop environment icon and `.desktop` cache refreshes when available.
+pub fn refresh_desktop_caches(paths: &DesktopPaths) {
+    let _ = std::process::Command::new("update-desktop-database")
+        .arg(&paths.applications_dir)
+        .output();
+    if let Some(hicolor) = paths.icons_dir.parent().and_then(|p| p.parent()) {
+        let _ = std::process::Command::new("gtk-update-icon-cache")
+            .args(["-f", "-t"])
+            .arg(hicolor)
+            .output();
+    }
+}
+
+fn normalize_svg_dimensions(svg_path: &Path) {
+    let Ok(text) = fs::read_to_string(svg_path) else {
+        return;
+    };
+    if text.contains("<svg") && !text.contains("width=") {
+        let updated = text.replacen("<svg ", "<svg width=\"256\" height=\"256\" ", 1);
+        let _ = fs::write(svg_path, updated);
+    }
 }
 
 fn detect_image_extension(file_path: &Path, url: &str) -> &'static str {

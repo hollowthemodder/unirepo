@@ -212,16 +212,9 @@ fn install_prepared(
     };
 
     let mut outcome = installer.install(manifest, download_dest, ctx, db)?;
-    if !selected_components.is_empty() {
-        let app_dir = ctx.apps_base_dir.join(&manifest.name);
-        let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
-        for comp in selected_components {
-            let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
-            outcome.installed_files.extend(comp_files);
-        }
-    }
 
-    let record = InstalledPackage {
+    // Record the base package first
+    let base_record = InstalledPackage {
         name: manifest.name.clone(),
         version: manifest.version.clone(),
         installed_at: current_timestamp_utc(),
@@ -230,10 +223,29 @@ fn install_prepared(
         sha256: manifest.sha256.clone(),
         format: manifest.format.clone(),
     };
+    let mut all_tracked = outcome.installed_files.clone();
+    db.record_install(&base_record, &outcome.installed_files, &outcome.dependencies)?;
 
-    let installed_files = outcome.installed_files.clone();
-    db.record_install(&record, &outcome.installed_files, &outcome.dependencies)?;
-    Ok(installed_files)
+    if !selected_components.is_empty() {
+        let app_dir = ctx.apps_base_dir.join(&manifest.name);
+        let main_exec = crate::security::safe_join(&app_dir, Path::new(&manifest.executable))?;
+        for comp in selected_components {
+            let comp_files = install_component_wrapper(manifest, &main_exec, comp, ctx, db)?;
+            let comp_record = InstalledPackage {
+                name: comp.name.clone(),
+                version: manifest.version.clone(),
+                installed_at: current_timestamp_utc(),
+                source_repo: ctx.source_repo.clone(),
+                downloaded_file: String::new(),
+                sha256: manifest.sha256.clone(),
+                format: manifest.format.clone(),
+            };
+            db.record_install(&comp_record, &comp_files, std::slice::from_ref(&manifest.name))?;
+            all_tracked.extend(comp_files);
+        }
+    }
+
+    Ok(all_tracked)
 }
 
 fn prompt_optional_components(
@@ -332,6 +344,9 @@ fn install_component_wrapper(
     let mut comp_manifest = parent.clone();
     comp_manifest.name = comp.name.clone();
     comp_manifest.description = comp.description.clone();
+    if comp.icon_url.is_some() {
+        comp_manifest.icon_url = comp.icon_url.clone();
+    }
     comp_manifest.desktop_entry = Some(DesktopEntryInfo {
         name: Some(comp.label.clone()),
         generic_name: None,
@@ -469,12 +484,14 @@ mod tests {
                 label: "Writer".into(),
                 description: "Word".into(),
                 args: vec!["--writer".into()],
+                icon_url: None,
             },
             OptionalComponent {
                 name: "lo-calc".into(),
                 label: "Calc".into(),
                 description: "Sheet".into(),
                 args: vec!["--calc".into()],
+                icon_url: None,
             },
         ];
         assert_eq!(parse_component_selection("A", &all).unwrap().len(), 2);

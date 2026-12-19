@@ -42,6 +42,10 @@ pub struct Cli {
     #[arg(short = 'c', long = "clean", action = ArgAction::SetTrue)]
     pub clean: bool,
 
+    /// Remove cached downloads and configuration files (with -R)
+    #[arg(short = 'n', long = "nosave", action = ArgAction::SetTrue)]
+    pub nosave: bool,
+
     /// Override the local repository directory
     #[arg(long = "repo", value_name = "DIR")]
     pub repo_dir: Option<PathBuf>,
@@ -115,8 +119,12 @@ pub enum Command {
     },
     /// `-Sy`
     SyncRefresh,
-    /// `-R <package...>`
-    Remove { packages: Vec<String> },
+    /// `-R <package...>` (with optional `-n` nosave and `-s` recursive)
+    Remove {
+        packages: Vec<String>,
+        recursive: bool,
+        nosave: bool,
+    },
     /// `-Q`
     QueryListInstalled,
     /// `-Qi <package...>`
@@ -171,9 +179,9 @@ impl Cli {
         }
 
         if self.operation.remove {
-            if self.search || self.info || self.list || self.refresh || self.sysupgrade {
+            if self.info || self.list || self.refresh || self.sysupgrade || self.clean {
                 return Err(UniRepoError::Cli(
-                    "Remove (-R) does not accept -s, -i, -l, -y, or -u".into(),
+                    "Remove (-R) only accepts -n/--nosave and -s/--recursive".into(),
                 ));
             }
             if self.targets.is_empty() {
@@ -183,6 +191,8 @@ impl Cli {
             }
             return Ok(Command::Remove {
                 packages: self.targets,
+                recursive: self.search,
+                nosave: self.nosave,
             });
         }
 
@@ -299,7 +309,17 @@ mod tests {
         assert_eq!(
             parse(&["unirepo", "-R", "spotiflac"]).unwrap(),
             Command::Remove {
-                packages: vec!["spotiflac".into()]
+                packages: vec!["spotiflac".into()],
+                recursive: false,
+                nosave: false,
+            }
+        );
+        assert_eq!(
+            parse(&["unirepo", "-Rns", "libreoffice"]).unwrap(),
+            Command::Remove {
+                packages: vec!["libreoffice".into()],
+                recursive: true,
+                nosave: true,
             }
         );
     }

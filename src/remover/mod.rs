@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
@@ -6,20 +6,31 @@ use std::path::{Path, PathBuf};
 use log::{debug, info, warn};
 
 use crate::database::Database;
+use crate::desktop::{refresh_desktop_caches, DesktopPaths};
 use crate::installer::flatpak::uninstall_flatpak;
 use crate::package::PackageFormat;
 use crate::utils::{confirm_action, Result, UniRepoError};
 
 /// Removes installed packages by deleting only files explicitly tracked in SQLite.
+/// With `recursive` (`-s`), also removes dependent/orphaned UniRepo packages.
+/// With `nosave` (`-n`), also deletes cached downloaded archives.
 /// Never uses unrestricted recursive deletion.
 pub fn remove_packages(
     packages: &[String],
     db: &mut Database,
     apps_base_dir: &Path,
+    recursive: bool,
+    nosave: bool,
     noconfirm: bool,
 ) -> Result<()> {
-    let mut plan = Vec::with_capacity(packages.len());
-    for name in packages {
+    let target_names = if recursive {
+        expand_recursive_targets(packages, db)?
+    } else {
+        packages.to_vec()
+    };
+
+    let mut plan = Vec::with_capacity(target_names.len());
+    for name in &target_names {
         let pkg = db
             .get_package(name)?
             .ok_or_else(|| UniRepoError::PackageNotFound(name.clone()))?;
@@ -48,10 +59,76 @@ pub fn remove_packages(
             uninstall_flatpak(&pkg.downloaded_file)?;
         }
         remove_single(&pkg.name, &files, db, apps_base_dir)?;
+        if nosave && !pkg.downloaded_file.is_empty() {
+            let dl_path = Path::new(&pkg.downloaded_file);
+            if dl_path.exists() && dl_path.is_file() {
+                let _ = fs::remove_file(dl_path);
+                debug!("Removed cached download '{}'", dl_path.display());
+            }
+        }
         println!("\r{label:<36} [########################] 100%");
     }
 
+    refresh_desktop_caches(&DesktopPaths::resolve());
     Ok(())
+}
+
+fn expand_recursive_targets(initial: &[String], db: &Database) -> Result<Vec<String>> {
+    let mut to_remove: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+
+    for name in initial {
+        if db.get_package(name)?.is_none() {
+            return Err(UniRepoError::PackageNotFound(name.clone()));
+        }
+        if seen.insert(name.clone()) {
+            to_remove.push(name.clone());
+        }
+    }
+
+    let all_installed = db.list_packages()?;
+    // 1. Add any installed package that depends on a package being removed (e.g. libreoffice-writer -> libreoffice)
+    let mut changed = true;
+    while changed {
+        changed = false;
+        for pkg in &all_installed {
+            if seen.contains(&pkg.name) {
+                continue;
+            }
+            let deps = db.get_package_dependencies(&pkg.name)?;
+            if deps.iter().any(|d| seen.contains(d)) {
+                seen.insert(pkg.name.clone());
+                // Remove dependents before the base package
+                to_remove.insert(0, pkg.name.clone());
+                changed = true;
+            }
+        }
+    }
+
+    // 2. Add orphaned UniRepo dependencies of removed packages
+    let mut idx = 0;
+    while idx < to_remove.len() {
+        let cur = to_remove[idx].clone();
+        idx += 1;
+        for dep in db.get_package_dependencies(&cur)? {
+            if seen.contains(&dep) || db.get_package(&dep)?.is_none() {
+                continue;
+            }
+            let needed_by_other = all_installed.iter().any(|other| {
+                !seen.contains(&other.name)
+                    && db
+                        .get_package_dependencies(&other.name)
+                        .map(|d| d.contains(&dep))
+                        .unwrap_or(false)
+            });
+            if !needed_by_other {
+                seen.insert(dep.clone());
+                to_remove.push(dep);
+            }
+        }
+    }
+
+    Ok(to_remove)
 }
 
 /// Removes a single package's tracked files, cleans empty directories inside its app folder,
@@ -98,7 +175,6 @@ pub fn remove_single(
             Err(e) => return Err(e.into()),
         }
 
-        // Collect parent directories strictly inside `app_root` for bottom-up empty cleanup.
         let mut cur = path.parent();
         while let Some(dir) = cur {
             if dir.starts_with(&app_root) {
@@ -110,7 +186,6 @@ pub fn remove_single(
         }
     }
 
-    // Remove deepest directories first using `remove_dir` (only succeeds if empty).
     for dir in candidate_dirs.into_iter().rev() {
         match fs::remove_dir(&dir) {
             Ok(()) => debug!("Removed empty directory '{}'", dir.display()),
@@ -131,7 +206,6 @@ pub fn remove_single(
 mod tests {
     use super::*;
     use crate::database::InstalledPackage;
-    use crate::package::PackageFormat;
     use tempfile::TempDir;
 
     #[test]
@@ -165,11 +239,10 @@ mod tests {
         ];
         db.record_install(&pkg, &files, &[]).unwrap();
 
-        remove_packages(&["demo".into()], &mut db, &apps_base, true).unwrap();
+        remove_packages(&["demo".into()], &mut db, &apps_base, false, false, true).unwrap();
 
         assert!(!tracked_bin.exists());
         assert!(!desktop_file.exists());
-        // Empty usr/bin and usr are cleaned up, but untracked user-config.json & app_dir remain untouched
         assert!(!bin_dir.exists());
         assert!(untracked_file.exists());
         assert!(db.get_package("demo").unwrap().is_none());
@@ -179,7 +252,8 @@ mod tests {
     fn remove_missing_package_returns_not_found() {
         let tmp = TempDir::new().unwrap();
         let mut db = Database::open_in_memory().unwrap();
-        let err = remove_packages(&["nope".into()], &mut db, tmp.path(), true).unwrap_err();
+        let err =
+            remove_packages(&["nope".into()], &mut db, tmp.path(), false, false, true).unwrap_err();
         assert!(matches!(err, UniRepoError::PackageNotFound(_)));
     }
 }

@@ -202,9 +202,20 @@ fn run() -> Result<()> {
                 sync_dir.display()
             );
         }
-        Command::Remove { packages } => {
+        Command::Remove {
+            packages,
+            recursive,
+            nosave,
+        } => {
             let mut db = Database::open(&db_path)?;
-            remover::remove_packages(&packages, &mut db, &apps_base_dir, noconfirm)?;
+            remover::remove_packages(
+                &packages,
+                &mut db,
+                &apps_base_dir,
+                recursive,
+                nosave,
+                noconfirm,
+            )?;
         }
         Command::QueryListInstalled => {
             let db = Database::open(&db_path)?;

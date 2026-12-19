@@ -71,6 +71,8 @@ pub struct OptionalComponent {
     pub description: String,
     #[serde(default)]
     pub args: Vec<String>,
+    #[serde(default)]
+    pub icon_url: Option<String>,
 }
 
 /// Complete JSON package manifest (`packages/<name>/package.json`).
