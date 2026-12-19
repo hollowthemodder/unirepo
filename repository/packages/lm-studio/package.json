@@ -1,0 +1,22 @@
+{
+  "name": "lm-studio",
+  "version": "0.4.31-1",
+  "description": "LM Studio - Discover, download, and run local LLMs privately",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://installers.lmstudio.ai/linux/x64/0.4.31-1/LM-Studio-0.4.31-1-x64.AppImage",
+  "sha256": "0e8bfb78ed6c0d190ffeb857411d09af8066f287d91cff0437c86b741a946efb",
+  "dependencies": ["fuse3"],
+  "homepage": "https://lmstudio.ai",
+  "license": "Proprietary",
+  "executable": "LM-Studio-0.4.31-1-x64.AppImage",
+  "desktop_entry": {
+    "name": "LM Studio",
+    "generic_name": "Local LLM Runner",
+    "comment": "Discover, download, and run local LLMs",
+    "categories": ["Development", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/lmstudio"
+}
