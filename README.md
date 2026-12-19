@@ -47,6 +47,10 @@ unirepo -Ql <package>
 unirepo -R <package>
 ```
 
+## Packages
+
+There are currently **21 packages** available in the default repository — see [PACKAGES.md](PACKAGES.md) for the full list (AppImages, `.deb`, `.tar.*`, and Flatpak).
+
 ## Custom Repositories
 
 By default, UniRepo syncs from `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo/main`.
