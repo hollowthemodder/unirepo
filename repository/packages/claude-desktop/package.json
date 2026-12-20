@@ -1,0 +1,22 @@
+{
+  "name": "claude-desktop",
+  "version": "19.39161.4",
+  "description": "Claude Desktop for Linux (community AppImage build)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "appimage",
+  "download_url": "https://github.com/aaddrick/claude-desktop-debian/releases/download/v3.3.26%2Bclaude19.39161.4/claude-desktop-unofficial-19.39161.4-3.3.26-amd64.AppImage",
+  "sha256": "41b7325edfefd6bb285d03fd8c6bc686bee4d4f5c88991a12820989145c590ba",
+  "dependencies": ["fuse3"],
+  "homepage": "https://github.com/aaddrick/claude-desktop-debian",
+  "license": "Proprietary",
+  "executable": "claude-desktop-unofficial-19.39161.4-3.3.26-amd64.AppImage",
+  "desktop_entry": {
+    "name": "Claude Desktop",
+    "generic_name": "AI Assistant",
+    "comment": "Claude Desktop for Linux",
+    "categories": ["Development", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://cdn.simpleicons.org/anthropic/D97757"
+}

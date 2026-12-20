@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **53 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **54 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -15,6 +15,7 @@ UniRepo currently tracks **53 packages** in the default repository (`hollowthemo
 | `bruno` | `4.4.0` | `appimage` | `x86_64` | Fast, Git-friendly open-source API client (Postman/Insomnia alternative) |
 | `cinderdesktop` | `1.2.0` | `tar` | `x86_64` | Cinder Desktop - An agent playground, built for Linux |
 | `claude-code` | `2.1.353` | `appimage` | `x86_64` | Anthropic Claude Code - Agentic coding tool that lives in your terminal |
+| `claude-desktop` | `19.39161.4` | `appimage` | `x86_64` | Claude Desktop for Linux (community AppImage build) |
 | `codex` | `0.179.0` | `tar` | `x86_64` | OpenAI Codex CLI - Lightweight coding agent that runs in your terminal |
 | `curseforge` | `1.285.2` | `appimage` | `x86_64` | Mod manager for Minecraft, World of Warcraft, and more |
 | `digikam` | `9.2.0` | `appimage` | `x86_64` | Advanced open-source digital photo management application |

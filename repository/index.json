@@ -373,6 +373,13 @@
       "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing",
       "format": "appimage",
       "architecture": "x86_64"
+    },
+    {
+      "name": "claude-desktop",
+      "version": "19.39161.4",
+      "description": "Claude Desktop for Linux (community AppImage build)",
+      "format": "appimage",
+      "architecture": "x86_64"
     }
   ]
 }
