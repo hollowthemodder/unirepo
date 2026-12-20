@@ -1,0 +1,21 @@
+{
+  "name": "spotify",
+  "version": "latest",
+  "description": "Digital music, podcast, and video streaming service",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Spotify/Spotify",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.spotify.com",
+  "executable": "Spotify.Spotify",
+  "desktop_entry": {
+    "name": "Spotify",
+    "comment": "Digital music, podcast, and video streaming service",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

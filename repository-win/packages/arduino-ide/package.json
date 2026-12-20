@@ -1,0 +1,21 @@
+{
+  "name": "arduino-ide",
+  "version": "latest",
+  "description": "Open-source electronics prototyping IDE for Arduino boards",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/ArduinoSA/IDE/stable",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.arduino.cc",
+  "executable": "ArduinoSA.IDE.stable",
+  "desktop_entry": {
+    "name": "Arduino Ide",
+    "comment": "Open-source electronics prototyping IDE for Arduino boards",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "discord",
+  "version": "latest",
+  "description": "All-in-one voice, video, and text chat for communities",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Discord/Discord",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://discord.com",
+  "executable": "Discord.Discord",
+  "desktop_entry": {
+    "name": "Discord",
+    "comment": "All-in-one voice, video, and text chat for communities",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

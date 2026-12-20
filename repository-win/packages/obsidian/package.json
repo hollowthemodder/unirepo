@@ -1,0 +1,21 @@
+{
+  "name": "obsidian",
+  "version": "latest",
+  "description": "Powerful knowledge base that works on top of local Markdown files",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Obsidian/Obsidian",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://obsidian.md",
+  "executable": "Obsidian.Obsidian",
+  "desktop_entry": {
+    "name": "Obsidian",
+    "comment": "Powerful knowledge base that works on top of local Markdown files",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

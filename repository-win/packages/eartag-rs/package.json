@@ -1,0 +1,21 @@
+{
+  "name": "eartag-rs",
+  "version": "latest",
+  "description": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/hollowthemodder/eartag-rs",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://github.com/hollowthemodder/eartag-rs",
+  "executable": "hollowthemodder.eartag-rs",
+  "desktop_entry": {
+    "name": "Eartag Rs",
+    "comment": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

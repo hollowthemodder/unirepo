@@ -1,0 +1,21 @@
+{
+  "name": "spotiflac",
+  "version": "latest",
+  "description": "Cross-platform lossless music metadata and archival utility (Windows)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/afkarxyz/SpotiFLAC",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://github.com/afkarxyz/SpotiFLAC",
+  "executable": "afkarxyz.SpotiFLAC",
+  "desktop_entry": {
+    "name": "Spotiflac",
+    "comment": "Cross-platform lossless music metadata and archival utility (Windows)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -5,30 +5,55 @@ use std::path::PathBuf;
 
 pub use error::{Result, UniRepoError};
 
-/// Returns the default local data directory for UniRepo (`~/.local/share/unirepo`).
+/// Returns the default local data directory for UniRepo.
+/// Linux/Unix: `~/.local/share/unirepo` (or `$XDG_DATA_HOME/unirepo`).
+/// Windows: `%LOCALAPPDATA%\unirepo`.
 pub fn data_dir() -> PathBuf {
-    if let Ok(xdg_data) = env::var("XDG_DATA_HOME") {
-        if !xdg_data.is_empty() {
-            return PathBuf::from(xdg_data).join("unirepo");
+    #[cfg(windows)]
+    {
+        if let Ok(local_app_data) = env::var("LOCALAPPDATA") {
+            if !local_app_data.is_empty() {
+                return PathBuf::from(local_app_data).join("unirepo");
+            }
         }
+        if let Ok(profile) = env::var("USERPROFILE") {
+            return PathBuf::from(profile).join("AppData\\Local\\unirepo");
+        }
+        return PathBuf::from("C:\\unirepo");
     }
-    if let Ok(home) = env::var("HOME") {
-        return PathBuf::from(home).join(".local/share/unirepo");
+    #[cfg(not(windows))]
+    {
+        if let Ok(xdg_data) = env::var("XDG_DATA_HOME") {
+            if !xdg_data.is_empty() {
+                return PathBuf::from(xdg_data).join("unirepo");
+            }
+        }
+        if let Ok(home) = env::var("HOME") {
+            return PathBuf::from(home).join(".local/share/unirepo");
+        }
+        PathBuf::from("/var/lib/unirepo")
     }
-    PathBuf::from("/var/lib/unirepo")
 }
 
-/// Returns the default local cache directory for UniRepo (`~/.cache/unirepo`).
+/// Returns the default local cache directory for UniRepo.
+/// Linux/Unix: `~/.cache/unirepo`. Windows: `%LOCALAPPDATA%\unirepo\cache`.
 pub fn cache_dir() -> PathBuf {
-    if let Ok(xdg_cache) = env::var("XDG_CACHE_HOME") {
-        if !xdg_cache.is_empty() {
-            return PathBuf::from(xdg_cache).join("unirepo");
+    #[cfg(windows)]
+    {
+        data_dir().join("cache")
+    }
+    #[cfg(not(windows))]
+    {
+        if let Ok(xdg_cache) = env::var("XDG_CACHE_HOME") {
+            if !xdg_cache.is_empty() {
+                return PathBuf::from(xdg_cache).join("unirepo");
+            }
         }
+        if let Ok(home) = env::var("HOME") {
+            return PathBuf::from(home).join(".cache/unirepo");
+        }
+        PathBuf::from("/var/cache/unirepo")
     }
-    if let Ok(home) = env::var("HOME") {
-        return PathBuf::from(home).join(".cache/unirepo");
-    }
-    PathBuf::from("/var/cache/unirepo")
 }
 
 /// Returns the default SQLite database path.
@@ -47,31 +72,44 @@ pub fn downloads_dir() -> PathBuf {
 }
 
 /// Returns the default application installation base directory.
-/// Uses `/opt/unirepo/apps` when writable (e.g., running as root or pre-created with user permissions),
-/// and falls back to `~/.local/share/unirepo/apps` for non-privileged users.
 pub fn default_apps_dir() -> PathBuf {
     if let Ok(dir) = env::var("UNIREPO_APPS_DIR") {
         if !dir.is_empty() {
             return PathBuf::from(dir);
         }
     }
-    let system_dir = PathBuf::from("/opt/unirepo/apps");
-    if is_dir_or_parent_writable(&system_dir) {
-        return system_dir;
+    #[cfg(windows)]
+    {
+        data_dir().join("apps")
     }
-    data_dir().join("apps")
+    #[cfg(not(windows))]
+    {
+        let system_dir = PathBuf::from("/opt/unirepo/apps");
+        if is_dir_or_parent_writable(&system_dir) {
+            return system_dir;
+        }
+        data_dir().join("apps")
+    }
 }
 
-/// Returns the default `bin` directory for CLI symlinks (`/usr/local/bin`).
+/// Returns the default `bin` directory for CLI symlinks/shims.
 pub fn default_bin_dir() -> PathBuf {
     if let Ok(dir) = env::var("UNIREPO_BIN_DIR") {
         if !dir.is_empty() {
             return PathBuf::from(dir);
         }
     }
-    PathBuf::from("/usr/local/bin")
+    #[cfg(windows)]
+    {
+        data_dir().join("bin")
+    }
+    #[cfg(not(windows))]
+    {
+        PathBuf::from("/usr/local/bin")
+    }
 }
 
+#[cfg(not(windows))]
 fn is_dir_or_parent_writable(path: &std::path::Path) -> bool {
     let probe = if path.exists() {
         path.to_path_buf()
@@ -108,7 +146,14 @@ pub fn default_repo_url() -> String {
             return url;
         }
     }
-    "https://raw.githubusercontent.com/hollowthemodder/unirepo-repo/main".to_string()
+    #[cfg(windows)]
+    {
+        "https://raw.githubusercontent.com/hollowthemodder/unirepo-repo-win/main".to_string()
+    }
+    #[cfg(not(windows))]
+    {
+        "https://raw.githubusercontent.com/hollowthemodder/unirepo-repo/main".to_string()
+    }
 }
 
 /// Returns the current host CPU architecture in Linux convention (`x86_64`, `aarch64`, etc.).
@@ -126,15 +171,22 @@ pub fn current_timestamp_utc() -> String {
     format!("unix:{secs}")
 }
 
-/// Detects the host Linux distribution ID from `/etc/os-release` (e.g., `arch`, `debian`, `ubuntu`, `fedora`).
+/// Detects the host OS/distribution ID (e.g., `arch`, `debian`, `ubuntu`, `fedora`, `windows`).
 pub fn detect_distro_id() -> Option<String> {
-    let content = std::fs::read_to_string("/etc/os-release").ok()?;
-    for line in content.lines() {
-        if let Some(val) = line.strip_prefix("ID=") {
-            return Some(val.trim_matches('"').to_ascii_lowercase());
-        }
+    #[cfg(windows)]
+    {
+        return Some("windows".to_string());
     }
-    None
+    #[cfg(not(windows))]
+    {
+        let content = std::fs::read_to_string("/etc/os-release").ok()?;
+        for line in content.lines() {
+            if let Some(val) = line.strip_prefix("ID=") {
+                return Some(val.trim_matches('"').to_ascii_lowercase());
+            }
+        }
+        None
+    }
 }
 
 /// Prompts the user for `[Y/n]` confirmation unless `noconfirm` is true.

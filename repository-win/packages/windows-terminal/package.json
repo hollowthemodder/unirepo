@@ -1,0 +1,21 @@
+{
+  "name": "windows-terminal",
+  "version": "latest",
+  "description": "Modern, fast, GPU-accelerated Windows terminal (replaces Linux Kitty)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Microsoft/WindowsTerminal",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://aka.ms/terminal",
+  "executable": "Microsoft.WindowsTerminal",
+  "desktop_entry": {
+    "name": "Windows Terminal",
+    "comment": "Modern, fast, GPU-accelerated Windows terminal (replaces Linux Kitty)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

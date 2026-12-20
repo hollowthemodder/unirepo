@@ -1,0 +1,21 @@
+{
+  "name": "libreoffice",
+  "version": "latest",
+  "description": "Free and open-source office suite (Writer, Calc, Impress, Draw, Math, Base)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/TheDocumentFoundation/LibreOffice",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.libreoffice.org",
+  "executable": "TheDocumentFoundation.LibreOffice",
+  "desktop_entry": {
+    "name": "Libreoffice",
+    "comment": "Free and open-source office suite (Writer, Calc, Impress, Draw, Math, Base)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -1,5 +1,6 @@
 use std::fs;
 use std::io::ErrorKind;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -61,6 +62,7 @@ impl PackageInstaller for FlatpakInstaller {
         let wrapper_path = app_dir.join(&manifest.name);
         let wrapper_script = format!("#!/bin/sh\nexec flatpak run {app_id} \"$@\"\n");
         fs::write(&wrapper_path, wrapper_script)?;
+        #[cfg(unix)]
         fs::set_permissions(&wrapper_path, fs::Permissions::from_mode(0o755))?;
 
         let bin_link = write_bin_wrapper(&manifest.name, &wrapper_path, &ctx.bin_dir, db)?;
@@ -119,6 +121,7 @@ fn write_bin_wrapper(
             if link_path.symlink_metadata().is_ok() {
                 let _ = fs::remove_file(&link_path);
             }
+            #[cfg(unix)]
             match std::os::unix::fs::symlink(wrapper_path, &link_path) {
                 Ok(()) => {}
                 Err(e) if e.kind() == ErrorKind::PermissionDenied => {
@@ -133,6 +136,13 @@ fn write_bin_wrapper(
                     }
                 }
                 Err(e) => return Err(e.into()),
+            }
+            #[cfg(not(unix))]
+            {
+                let _ = wrapper_path;
+                return Err(UniRepoError::NotImplemented(
+                    "Flatpak is only supported on Linux/Unix".into(),
+                ));
             }
         }
         Err(e) if e.kind() == ErrorKind::PermissionDenied => {

@@ -1,0 +1,21 @@
+{
+  "name": "stacher",
+  "version": "latest",
+  "description": "Modern YouTube and media downloader powered by yt-dlp",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Stacher/Stacher",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://stacher.io",
+  "executable": "Stacher.Stacher",
+  "desktop_entry": {
+    "name": "Stacher",
+    "comment": "Modern YouTube and media downloader powered by yt-dlp",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

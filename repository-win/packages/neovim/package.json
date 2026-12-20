@@ -1,0 +1,22 @@
+{
+  "name": "neovim",
+  "version": "0.13.0",
+  "description": "Hyperextensible Vim-based text editor",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-win64.zip",
+  "sha256": "9d740f043722c2c400d36d8ca3fd2e56b8b4438c2dc52e4070111a91194537b8",
+  "dependencies": [],
+  "homepage": "https://neovim.io",
+  "license": "Apache-2.0",
+  "executable": "nvim-win64/bin/nvim.exe",
+  "desktop_entry": {
+    "name": "Neovim",
+    "comment": "Hyperextensible Vim-based text editor",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

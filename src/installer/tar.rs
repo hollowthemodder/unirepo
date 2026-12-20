@@ -1,5 +1,6 @@
 use std::fs;
 use std::io::ErrorKind;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
@@ -52,6 +53,7 @@ impl PackageInstaller for TarInstaller {
         );
 
         let exec_path = safe_join(&app_dir, Path::new(&manifest.executable))?;
+        #[cfg(unix)]
         if exec_path.exists() {
             let mut perms = fs::metadata(&exec_path)?.permissions();
             perms.set_mode(0o755);
@@ -132,6 +134,7 @@ mod tests {
             desktop_entry: None,
             icon_url: None,
             install_notes: None,
+            install_args: vec![],
             optional_components: vec![],
         };
 

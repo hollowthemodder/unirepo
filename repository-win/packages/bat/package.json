@@ -1,0 +1,22 @@
+{
+  "name": "bat",
+  "version": "0.27.0",
+  "description": "A cat clone with syntax highlighting and Git integration",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip",
+  "sha256": "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
+  "dependencies": [],
+  "homepage": "https://github.com/sharkdp/bat",
+  "license": "MIT",
+  "executable": "bat-v0.27.0-x86_64-pc-windows-msvc/bat.exe",
+  "desktop_entry": {
+    "name": "Bat",
+    "comment": "A cat clone with syntax highlighting and Git integration",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

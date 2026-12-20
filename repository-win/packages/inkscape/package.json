@@ -1,0 +1,21 @@
+{
+  "name": "inkscape",
+  "version": "latest",
+  "description": "Professional vector graphics editor",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Inkscape/Inkscape",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://inkscape.org",
+  "executable": "Inkscape.Inkscape",
+  "desktop_entry": {
+    "name": "Inkscape",
+    "comment": "Professional vector graphics editor",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

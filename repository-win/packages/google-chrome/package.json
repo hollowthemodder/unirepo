@@ -1,0 +1,21 @@
+{
+  "name": "google-chrome",
+  "version": "latest",
+  "description": "Fast, secure web browser built by Google",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Google/Chrome",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.google.com/chrome/",
+  "executable": "Google.Chrome",
+  "desktop_entry": {
+    "name": "Google Chrome",
+    "comment": "Fast, secure web browser built by Google",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

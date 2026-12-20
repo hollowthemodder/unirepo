@@ -1,11 +1,16 @@
 pub mod appimage;
 pub mod deb;
 pub mod deps;
+pub mod exe;
 pub mod flatpak;
+pub mod msi;
 pub mod rpm;
 pub mod tar;
+pub mod winget;
+pub mod zip;
 
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 
@@ -15,9 +20,13 @@ use crate::database::{Database, InstalledPackage};
 use crate::desktop::{integrate_desktop_entry, DesktopPaths};
 use crate::installer::appimage::AppImageInstaller;
 use crate::installer::deb::DebInstaller;
+use crate::installer::exe::ExeInstaller;
 use crate::installer::flatpak::FlatpakInstaller;
+use crate::installer::msi::MsiInstaller;
 use crate::installer::rpm::RpmInstaller;
 use crate::installer::tar::TarInstaller;
+use crate::installer::winget::WingetInstaller;
+use crate::installer::zip::ZipInstaller;
 use crate::package::{DesktopEntryInfo, OptionalComponent, PackageFormat, PackageManifest};
 use crate::repository::sync::download_file_with_progress;
 use crate::repository::RepositoryReader;
@@ -203,6 +212,10 @@ fn install_base_only(
         PackageFormat::Flatpak => Box::new(FlatpakInstaller),
         PackageFormat::Rpm => Box::new(RpmInstaller),
         PackageFormat::Tar => Box::new(TarInstaller),
+        PackageFormat::Zip => Box::new(ZipInstaller),
+        PackageFormat::Exe => Box::new(ExeInstaller),
+        PackageFormat::Msi => Box::new(MsiInstaller),
+        PackageFormat::Winget => Box::new(WingetInstaller),
     };
 
     let outcome = installer.install(manifest, download_dest, ctx, db)?;
@@ -225,6 +238,11 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
         println!("  {label:<34} [########################] 100.0%");
         return Ok(PathBuf::from(&manifest.executable));
     }
+    if manifest.format == PackageFormat::Winget {
+        let label = format!("{}-{} (winget)", manifest.name, manifest.version);
+        println!("  {label:<34} [########################] 100.0%");
+        return Ok(PathBuf::from(&manifest.executable));
+    }
 
     let ext = match manifest.format {
         PackageFormat::AppImage => {
@@ -236,6 +254,9 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
         }
         PackageFormat::Deb => "deb",
         PackageFormat::Rpm => "rpm",
+        PackageFormat::Zip => "zip",
+        PackageFormat::Exe => "exe",
+        PackageFormat::Msi => "msi",
         PackageFormat::Tar => {
             let lower = manifest.download_url.to_ascii_lowercase();
             if lower.ends_with(".tar.xz") || lower.ends_with(".txz") {
@@ -248,12 +269,7 @@ fn retrieve_and_verify(manifest: &PackageManifest, ctx: &InstallContext) -> Resu
                 "tar.gz"
             }
         }
-        PackageFormat::Flatpak => {
-            return Err(UniRepoError::NotImplemented(format!(
-                "Package format '{}' is not yet supported for HTTP download",
-                manifest.format
-            )));
-        }
+        PackageFormat::Flatpak | PackageFormat::Winget => unreachable!(),
     };
 
     let download_dest = ctx
@@ -341,16 +357,27 @@ fn install_component_wrapper(
     ctx: &InstallContext,
     db: &Database,
 ) -> Result<Vec<String>> {
-    use std::os::unix::fs::PermissionsExt;
     crate::security::validate_package_name(&comp.name)?;
     let app_dir = ctx.apps_base_dir.join(&parent.name);
+    #[cfg(windows)]
+    let wrapper_path = app_dir.join(format!("{}.cmd", comp.name));
+    #[cfg(not(windows))]
     let wrapper_path = app_dir.join(&comp.name);
+
     let args_str = comp
         .args
         .iter()
         .map(|a| format!("\"{}\"", a.replace('"', "\\\"")))
         .collect::<Vec<_>>()
         .join(" ");
+
+    #[cfg(windows)]
+    let script = if args_str.is_empty() {
+        format!("@echo off\r\n\"{}\" %*\r\n", main_exec.display())
+    } else {
+        format!("@echo off\r\n\"{}\" {} %*\r\n", main_exec.display(), args_str)
+    };
+    #[cfg(not(windows))]
     let script = if args_str.is_empty() {
         format!("#!/bin/sh\nexec \"{}\" \"$@\"\n", main_exec.display())
     } else {
@@ -361,7 +388,11 @@ fn install_component_wrapper(
         )
     };
     fs::write(&wrapper_path, script)?;
-    fs::set_permissions(&wrapper_path, fs::Permissions::from_mode(0o755))?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&wrapper_path, fs::Permissions::from_mode(0o755))?;
+    }
 
     let mut files = vec![wrapper_path.to_string_lossy().into_owned()];
     let bin_link = link_executable(&comp.name, &wrapper_path, &ctx.bin_dir, db)?;
@@ -401,42 +432,88 @@ fn ensure_bin_dir_in_path(bin_dir: &Path, sample_cmd: &str) {
         return;
     }
 
-    let Ok(home) = std::env::var("HOME") else {
+    #[cfg(windows)]
+    {
+        let bin_str = bin_dir.to_string_lossy();
+        let ps_escape = bin_str.replace('\'', "''");
+        let script = format!(
+            "$cur = [Environment]::GetEnvironmentVariable('Path', 'User'); \
+             $parts = if ($cur) {{ $cur -split ';' }} else {{ @() }}; \
+             if ($parts -notcontains '{ps_escape}') {{ \
+               $next = if ($cur) {{ \"$cur;{ps_escape}\" }} else {{ '{ps_escape}' }}; \
+               [Environment]::SetEnvironmentVariable('Path', $next, 'User'); \
+               exit 0 \
+             }} else {{ exit 2 }}"
+        );
+        match std::process::Command::new("powershell")
+            .args(["-NoProfile", "-NonInteractive", "-Command", &script])
+            .status()
+        {
+            Ok(s) if s.code() == Some(0) => {
+                println!(
+                    ":: Added '{}' to your User PATH. Open a new terminal to run '{}'.",
+                    bin_dir.display(),
+                    sample_cmd
+                );
+            }
+            Ok(s) if s.code() == Some(2) => {
+                println!(
+                    ":: '{}' is already in your User PATH. Open a new terminal to run '{}'.",
+                    bin_dir.display(),
+                    sample_cmd
+                );
+            }
+            _ => {
+                println!(
+                    "note: add '{}' to your PATH to run '{}' directly from the terminal.",
+                    bin_dir.display(),
+                    sample_cmd
+                );
+            }
+        }
         return;
-    };
-    let shell = std::env::var("SHELL").unwrap_or_default();
-    let (rc_path, export_line) = shell_rc_and_line(&home, &shell, bin_dir);
+    }
 
-    match add_path_line_if_missing(&rc_path, &export_line) {
-        Ok(true) => {
-            println!(
-                ":: Added '{}' to '{}'. Run 'source {}' or open a new terminal to use '{}'.",
-                bin_dir.display(),
-                rc_path.display(),
-                rc_path.display(),
-                sample_cmd
-            );
-        }
-        Ok(false) => {
-            println!(
-                ":: '{}' is already configured in '{}'. Open a new terminal or run 'source {}' to use '{}'.",
-                bin_dir.display(),
-                rc_path.display(),
-                rc_path.display(),
-                sample_cmd
-            );
-        }
-        Err(e) => {
-            println!(
-                "note: could not update '{}': {e}. Add '{}' to your PATH to run '{}'.",
-                rc_path.display(),
-                bin_dir.display(),
-                sample_cmd
-            );
+    #[cfg(not(windows))]
+    {
+        let Ok(home) = std::env::var("HOME") else {
+            return;
+        };
+        let shell = std::env::var("SHELL").unwrap_or_default();
+        let (rc_path, export_line) = shell_rc_and_line(&home, &shell, bin_dir);
+
+        match add_path_line_if_missing(&rc_path, &export_line) {
+            Ok(true) => {
+                println!(
+                    ":: Added '{}' to '{}'. Run 'source {}' or open a new terminal to use '{}'.",
+                    bin_dir.display(),
+                    rc_path.display(),
+                    rc_path.display(),
+                    sample_cmd
+                );
+            }
+            Ok(false) => {
+                println!(
+                    ":: '{}' is already configured in '{}'. Open a new terminal or run 'source {}' to use '{}'.",
+                    bin_dir.display(),
+                    rc_path.display(),
+                    rc_path.display(),
+                    sample_cmd
+                );
+            }
+            Err(e) => {
+                println!(
+                    "note: could not update '{}': {e}. Add '{}' to your PATH to run '{}'.",
+                    rc_path.display(),
+                    bin_dir.display(),
+                    sample_cmd
+                );
+            }
         }
     }
 }
 
+#[cfg(not(windows))]
 fn shell_rc_and_line(home: &str, shell: &str, bin_dir: &Path) -> (PathBuf, String) {
     let home_path = Path::new(home);
     let bin_str = bin_dir.to_string_lossy();
@@ -529,66 +606,93 @@ mod tests {
     }
 }
 
-/// Creates a symlink `<bin_dir>/<package_name> -> <exec_path>` so the app can be invoked from the terminal.
-/// Elevates with `sudo` only if `bin_dir` requires root permissions (e.g., `/usr/local/bin`).
+/// Creates a symlink on Unix or a `.cmd` shim on Windows in `bin_dir` so the app can be invoked from the terminal.
 pub fn link_executable(
     package_name: &str,
     exec_path: &Path,
     bin_dir: &Path,
     db: &Database,
 ) -> Result<PathBuf> {
-    let link_path = bin_dir.join(package_name);
-    check_file_conflicts(db, package_name, std::slice::from_ref(&link_path))?;
-
-    match fs::create_dir_all(bin_dir) {
-        Ok(()) => {
-            if link_path.symlink_metadata().is_ok() {
-                let _ = fs::remove_file(&link_path);
-            }
-            match symlink(exec_path, &link_path) {
-                Ok(()) => {}
-                Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-                    sudo_link(exec_path, &link_path)?;
-                }
-                Err(e) => return Err(e.into()),
-            }
-        }
-        Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-            sudo_link(exec_path, &link_path)?;
-        }
-        Err(e) => return Err(e.into()),
+    #[cfg(windows)]
+    {
+        fs::create_dir_all(bin_dir)?;
+        let shim_path = bin_dir.join(format!("{package_name}.cmd"));
+        check_file_conflicts(db, package_name, std::slice::from_ref(&shim_path))?;
+        let shim = format!("@echo off\r\n\"{}\" %*\r\n", exec_path.display());
+        fs::write(&shim_path, shim)?;
+        debug!(
+            "Created Windows shim '{}' -> '{}'",
+            shim_path.display(),
+            exec_path.display()
+        );
+        return Ok(shim_path);
     }
 
-    debug!(
-        "Linked '{}' -> '{}'",
-        link_path.display(),
-        exec_path.display()
-    );
-    Ok(link_path)
+    #[cfg(not(windows))]
+    {
+        let link_path = bin_dir.join(package_name);
+        check_file_conflicts(db, package_name, std::slice::from_ref(&link_path))?;
+
+        match fs::create_dir_all(bin_dir) {
+            Ok(()) => {
+                if link_path.symlink_metadata().is_ok() {
+                    let _ = fs::remove_file(&link_path);
+                }
+                match symlink(exec_path, &link_path) {
+                    Ok(()) => {}
+                    Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
+                        sudo_link(exec_path, &link_path)?;
+                    }
+                    Err(e) => return Err(e.into()),
+                }
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
+                sudo_link(exec_path, &link_path)?;
+            }
+            Err(e) => return Err(e.into()),
+        }
+
+        debug!(
+            "Linked '{}' -> '{}'",
+            link_path.display(),
+            exec_path.display()
+        );
+        Ok(link_path)
+    }
 }
 
 fn ensure_sudo_cached_if_needed(bin_dir: &Path) -> Result<()> {
-    let probe = if bin_dir.exists() {
-        bin_dir.to_path_buf()
-    } else if let Some(p) = bin_dir.parent().filter(|p| p.exists()) {
-        p.to_path_buf()
-    } else {
-        return Ok(());
-    };
-    let test_file = probe.join(".unirepo-bin-probe");
-    if let Ok(_) = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&test_file)
+    #[cfg(windows)]
     {
-        let _ = fs::remove_file(&test_file);
+        let _ = bin_dir;
         return Ok(());
     }
-    // Prompt once cleanly on its own line before progress bars start
-    let _ = std::process::Command::new("sudo").arg("-v").status()?;
-    Ok(())
+    #[cfg(not(windows))]
+    {
+        let probe = if bin_dir.exists() {
+            bin_dir.to_path_buf()
+        } else if let Some(p) = bin_dir.parent().filter(|p| p.exists()) {
+            p.to_path_buf()
+        } else {
+            return Ok(());
+        };
+        let test_file = probe.join(".unirepo-bin-probe");
+        if fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&test_file)
+            .is_ok()
+        {
+            let _ = fs::remove_file(&test_file);
+            return Ok(());
+        }
+        // Prompt once cleanly on its own line before progress bars start
+        let _ = std::process::Command::new("sudo").arg("-v").status()?;
+        Ok(())
+    }
 }
 
+#[cfg(not(windows))]
 fn sudo_link(exec_path: &Path, link_path: &Path) -> Result<()> {
     let status = std::process::Command::new("sudo")
         .args(["ln", "-sf"])

@@ -1,0 +1,22 @@
+{
+  "name": "keepassxc",
+  "version": "2.8.0",
+  "description": "Cross-platform community-driven port of KeePass Password Safe",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "msi",
+  "download_url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
+  "sha256": "4f105af5ba780428718c8be5614cf95deceed5cb3b474a9bd624c5df81cec6e5",
+  "dependencies": [],
+  "homepage": "https://keepassxc.org",
+  "license": "GPL-3.0",
+  "executable": "C:\\Program Files\\KeePassXC\\KeePassXC.exe",
+  "desktop_entry": {
+    "name": "Keepassxc",
+    "comment": "Cross-platform community-driven port of KeePass Password Safe",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

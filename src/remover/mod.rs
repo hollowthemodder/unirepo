@@ -8,6 +8,8 @@ use log::{debug, info, warn};
 use crate::database::Database;
 use crate::desktop::{refresh_desktop_caches, DesktopPaths};
 use crate::installer::flatpak::uninstall_flatpak;
+use crate::installer::msi::uninstall_msi;
+use crate::installer::winget::uninstall_winget;
 use crate::package::PackageFormat;
 use crate::utils::{
     confirm_action, print_done_banner, print_section, print_step_bar, Result, UniRepoError,
@@ -66,6 +68,10 @@ pub fn remove_packages(
         print_step_bar(idx + 1, total, "removing", &pkg.name, 0);
         if pkg.format == PackageFormat::Flatpak {
             uninstall_flatpak(&pkg.downloaded_file)?;
+        } else if pkg.format == PackageFormat::Winget {
+            uninstall_winget(&pkg.downloaded_file)?;
+        } else if pkg.format == PackageFormat::Msi {
+            uninstall_msi(&pkg.downloaded_file)?;
         }
         remove_single(&pkg.name, &files, db, apps_base_dir)?;
         if nosave && !pkg.downloaded_file.is_empty() {
@@ -158,6 +164,7 @@ pub fn remove_single(
         match fs::symlink_metadata(&path) {
             Ok(_) => {
                 if let Err(e) = fs::remove_file(&path) {
+                    #[cfg(unix)]
                     if e.kind() == ErrorKind::PermissionDenied {
                         let needs_prompt = !std::process::Command::new("sudo")
                             .args(["-n", "true"])
@@ -177,6 +184,8 @@ pub fn remove_single(
                     } else {
                         return Err(e.into());
                     }
+                    #[cfg(not(unix))]
+                    return Err(e.into());
                 }
                 debug!("Removed tracked file '{}'", path.display());
             }

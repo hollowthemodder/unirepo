@@ -1,5 +1,6 @@
 use std::fs::{self, File};
 use std::io::{ErrorKind, Read};
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
@@ -47,9 +48,12 @@ impl PackageInstaller for AppImageInstaller {
             return Err(e.into());
         }
 
-        let mut perms = fs::metadata(&exec_path)?.permissions();
-        perms.set_mode(0o755);
-        fs::set_permissions(&exec_path, perms)?;
+        #[cfg(unix)]
+        {
+            let mut perms = fs::metadata(&exec_path)?.permissions();
+            perms.set_mode(0o755);
+            fs::set_permissions(&exec_path, perms)?;
+        }
 
         info!("Installed AppImage binary to '{}'", exec_path.display());
 
@@ -160,6 +164,7 @@ mod tests {
             desktop_entry: None,
             icon_url: None,
             install_notes: None,
+            install_args: vec![],
             optional_components: vec![],
         };
 

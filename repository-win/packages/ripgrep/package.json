@@ -1,0 +1,22 @@
+{
+  "name": "ripgrep",
+  "version": "16.0.0",
+  "description": "Ultra-fast recursive line-oriented regex search tool (rg)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip",
+  "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931",
+  "dependencies": [],
+  "homepage": "https://github.com/BurntSushi/ripgrep",
+  "license": "MIT",
+  "executable": "ripgrep-16.0.0-x86_64-pc-windows-msvc/rg.exe",
+  "desktop_entry": {
+    "name": "Ripgrep",
+    "comment": "Ultra-fast recursive line-oriented regex search tool (rg)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

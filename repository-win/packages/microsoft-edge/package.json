@@ -1,0 +1,21 @@
+{
+  "name": "microsoft-edge",
+  "version": "latest",
+  "description": "Fast and secure web browser by Microsoft",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Microsoft/Edge",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.microsoft.com/edge",
+  "executable": "Microsoft.Edge",
+  "desktop_entry": {
+    "name": "Microsoft Edge",
+    "comment": "Fast and secure web browser by Microsoft",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -2,9 +2,13 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+#[cfg(not(windows))]
+use log::debug;
+#[cfg(windows)]
 use log::{debug, warn};
 
 use crate::package::PackageManifest;
+#[cfg(not(windows))]
 use crate::repository::sync::download_file;
 use crate::utils::Result;
 
@@ -16,25 +20,39 @@ pub struct DesktopPaths {
 }
 
 impl DesktopPaths {
-    /// Resolves XDG user directories (`~/.local/share/...`) or system directories (`/usr/share/...`)
-    /// when running with root privileges (`EUID == 0` / `HOME == /root`).
+    /// Resolves XDG user/system directories on Unix, or Start Menu / LocalAppData on Windows.
     pub fn resolve() -> Self {
-        let data_root = if let Ok(xdg_data) = env::var("XDG_DATA_HOME") {
-            if !xdg_data.is_empty() {
-                PathBuf::from(xdg_data)
+        #[cfg(windows)]
+        {
+            let start_menu = env::var("APPDATA")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| crate::utils::data_dir())
+                .join("Microsoft\\Windows\\Start Menu\\Programs\\UniRepo");
+            return Self {
+                applications_dir: start_menu,
+                icons_dir: crate::utils::data_dir().join("icons"),
+            };
+        }
+        #[cfg(not(windows))]
+        {
+            let data_root = if let Ok(xdg_data) = env::var("XDG_DATA_HOME") {
+                if !xdg_data.is_empty() {
+                    PathBuf::from(xdg_data)
+                } else {
+                    Self::default_data_root()
+                }
             } else {
                 Self::default_data_root()
-            }
-        } else {
-            Self::default_data_root()
-        };
+            };
 
-        Self {
-            applications_dir: data_root.join("applications"),
-            icons_dir: data_root.join("icons/hicolor/256x256/apps"),
+            Self {
+                applications_dir: data_root.join("applications"),
+                icons_dir: data_root.join("icons/hicolor/256x256/apps"),
+            }
         }
     }
 
+    #[cfg(not(windows))]
     fn default_data_root() -> PathBuf {
         if let Ok(home) = env::var("HOME") {
             if !home.is_empty() && home != "/root" {
@@ -45,10 +63,91 @@ impl DesktopPaths {
     }
 }
 
-/// Generates a `.desktop` launcher (and downloads the icon if `icon_url` is set)
+/// Generates a `.desktop` launcher on Unix or a Start Menu `.lnk` shortcut on Windows
 /// for `manifest` with executable at `exec_path`.
 /// Returns all created file paths so they can be tracked in SQLite.
 pub fn integrate_desktop_entry(
+    manifest: &PackageManifest,
+    exec_path: &Path,
+    paths: &DesktopPaths,
+) -> Result<Vec<PathBuf>> {
+    #[cfg(windows)]
+    {
+        return integrate_windows_shortcut(manifest, exec_path, paths);
+    }
+    #[cfg(not(windows))]
+    {
+        integrate_unix_desktop_entry(manifest, exec_path, paths)
+    }
+}
+
+#[cfg(windows)]
+fn integrate_windows_shortcut(
+    manifest: &PackageManifest,
+    exec_path: &Path,
+    paths: &DesktopPaths,
+) -> Result<Vec<PathBuf>> {
+    let desktop_meta = manifest.desktop_entry.clone().unwrap_or_default();
+    if desktop_meta.terminal {
+        // Console CLI tools don't need Start Menu shortcuts
+        return Ok(Vec::new());
+    }
+    let display_name = desktop_meta
+        .name
+        .unwrap_or_else(|| manifest.name.clone())
+        .replace(['\\', '/', ':', '*', '?', '"', '<', '>', '|'], "_");
+    let comment = desktop_meta
+        .comment
+        .unwrap_or_else(|| manifest.description.clone());
+
+    fs::create_dir_all(&paths.applications_dir)?;
+    let lnk_path = paths.applications_dir.join(format!("{display_name}.lnk"));
+
+    let ps_escape = |s: &str| s.replace('\'', "''");
+    let work_dir = exec_path
+        .parent()
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let script = format!(
+        "$ws = New-Object -ComObject WScript.Shell; \
+         $s = $ws.CreateShortcut('{}'); \
+         $s.TargetPath = '{}'; \
+         $s.WorkingDirectory = '{}'; \
+         $s.Description = '{}'; \
+         $s.IconLocation = '{},0'; \
+         $s.Save()",
+        ps_escape(&lnk_path.to_string_lossy()),
+        ps_escape(&exec_path.to_string_lossy()),
+        ps_escape(&work_dir),
+        ps_escape(&comment),
+        ps_escape(&exec_path.to_string_lossy()),
+    );
+
+    match std::process::Command::new("powershell")
+        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
+        .output()
+    {
+        Ok(out) if out.status.success() => {
+            debug!("Created Start Menu shortcut '{}'", lnk_path.display());
+            Ok(vec![lnk_path])
+        }
+        Ok(out) => {
+            warn!(
+                "Could not create Start Menu shortcut for '{}': {}",
+                manifest.name,
+                String::from_utf8_lossy(&out.stderr).trim()
+            );
+            Ok(Vec::new())
+        }
+        Err(e) => {
+            warn!("Could not run powershell to create shortcut: {e}");
+            Ok(Vec::new())
+        }
+    }
+}
+
+#[cfg(not(windows))]
+fn integrate_unix_desktop_entry(
     manifest: &PackageManifest,
     exec_path: &Path,
     paths: &DesktopPaths,
@@ -155,17 +254,25 @@ pub fn integrate_desktop_entry(
 
 /// Triggers desktop environment icon and `.desktop` cache refreshes when available.
 pub fn refresh_desktop_caches(paths: &DesktopPaths) {
-    let _ = std::process::Command::new("update-desktop-database")
-        .arg(&paths.applications_dir)
-        .output();
-    if let Some(hicolor) = paths.icons_dir.parent().and_then(|p| p.parent()) {
-        let _ = std::process::Command::new("gtk-update-icon-cache")
-            .args(["-f", "-t"])
-            .arg(hicolor)
+    #[cfg(not(windows))]
+    {
+        let _ = std::process::Command::new("update-desktop-database")
+            .arg(&paths.applications_dir)
             .output();
+        if let Some(hicolor) = paths.icons_dir.parent().and_then(|p| p.parent()) {
+            let _ = std::process::Command::new("gtk-update-icon-cache")
+                .args(["-f", "-t"])
+                .arg(hicolor)
+                .output();
+        }
+    }
+    #[cfg(windows)]
+    {
+        let _ = paths;
     }
 }
 
+#[cfg(not(windows))]
 fn normalize_svg_dimensions(svg_path: &Path) {
     let Ok(text) = fs::read_to_string(svg_path) else {
         return;
@@ -176,6 +283,7 @@ fn normalize_svg_dimensions(svg_path: &Path) {
     }
 }
 
+#[cfg(not(windows))]
 fn detect_image_extension(file_path: &Path, url: &str) -> &'static str {
     if let Ok(bytes) = fs::read(file_path) {
         if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
@@ -237,6 +345,7 @@ mod tests {
             }),
             icon_url: None,
             install_notes: None,
+            install_args: vec![],
             optional_components: vec![],
         };
 

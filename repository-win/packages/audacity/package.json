@@ -1,0 +1,21 @@
+{
+  "name": "audacity",
+  "version": "latest",
+  "description": "Free, open-source, cross-platform audio editor and recorder",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Audacity/Audacity",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.audacityteam.org",
+  "executable": "Audacity.Audacity",
+  "desktop_entry": {
+    "name": "Audacity",
+    "comment": "Free, open-source, cross-platform audio editor and recorder",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "bottom",
+  "version": "0.15.0",
+  "description": "Customizable cross-platform graphical process/system monitor for the terminal",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-pc-windows-msvc.zip",
+  "sha256": "aeff72e355116516d2583f34348e31f60c5899e394a08eeda79a2bdb361e27bd",
+  "dependencies": [],
+  "homepage": "https://github.com/ClementTsang/bottom",
+  "license": "MIT",
+  "executable": "btm.exe",
+  "desktop_entry": {
+    "name": "Bottom",
+    "comment": "Customizable cross-platform graphical process/system monitor for the terminal",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

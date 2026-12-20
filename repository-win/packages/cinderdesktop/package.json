@@ -1,0 +1,21 @@
+{
+  "name": "cinderdesktop",
+  "version": "latest",
+  "description": "Cinder Desktop - Agent playground (Windows replacement: Microsoft PowerToys)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Microsoft/PowerToys",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://github.com/microsoft/PowerToys",
+  "executable": "Microsoft.PowerToys",
+  "desktop_entry": {
+    "name": "Cinderdesktop",
+    "comment": "Cinder Desktop - Agent playground (Windows replacement: Microsoft PowerToys)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

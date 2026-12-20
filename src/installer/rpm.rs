@@ -1,5 +1,6 @@
 use std::fs::{self, File};
 use std::io::{Cursor, ErrorKind, Read};
+#[cfg(unix)]
 use std::os::unix::fs::{symlink, PermissionsExt};
 use std::path::{Path, PathBuf};
 
@@ -68,16 +69,20 @@ impl PackageInstaller for RpmInstaller {
                 if let Some(parent) = target.parent() {
                     fs::create_dir_all(parent)?;
                 }
-                if target.symlink_metadata().is_ok() {
-                    let _ = fs::remove_file(&target);
+                #[cfg(unix)]
+                {
+                    if target.symlink_metadata().is_ok() {
+                        let _ = fs::remove_file(&target);
+                    }
+                    symlink(link_path, &target)?;
+                    extracted_files.push(target);
                 }
-                symlink(link_path, &target)?;
-                extracted_files.push(target);
             } else {
                 if let Some(parent) = target.parent() {
                     fs::create_dir_all(parent)?;
                 }
                 fs::write(&target, &entry.data)?;
+                #[cfg(unix)]
                 let _ = fs::set_permissions(&target, fs::Permissions::from_mode(entry.mode & 0o7777));
                 extracted_files.push(target);
             }
@@ -336,6 +341,7 @@ mod tests {
             desktop_entry: None,
             icon_url: None,
             install_notes: None,
+            install_args: vec![],
             optional_components: vec![],
         };
 

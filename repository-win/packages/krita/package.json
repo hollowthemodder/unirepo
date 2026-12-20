@@ -1,0 +1,21 @@
+{
+  "name": "krita",
+  "version": "latest",
+  "description": "Professional free and open-source digital painting application",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/KDE/Krita",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://krita.org",
+  "executable": "KDE.Krita",
+  "desktop_entry": {
+    "name": "Krita",
+    "comment": "Professional free and open-source digital painting application",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

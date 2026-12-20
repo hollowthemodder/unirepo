@@ -1,0 +1,21 @@
+{
+  "name": "bruno",
+  "version": "latest",
+  "description": "Fast, Git-friendly open-source API client (Postman/Insomnia alternative)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Bruno/Bruno",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.usebruno.com",
+  "executable": "Bruno.Bruno",
+  "desktop_entry": {
+    "name": "Bruno",
+    "comment": "Fast, Git-friendly open-source API client (Postman/Insomnia alternative)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

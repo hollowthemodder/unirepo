@@ -1,0 +1,21 @@
+{
+  "name": "steam",
+  "version": "latest",
+  "description": "Digital distribution platform for PC gaming by Valve",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Valve/Steam",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://store.steampowered.com",
+  "executable": "Valve.Steam",
+  "desktop_entry": {
+    "name": "Steam",
+    "comment": "Digital distribution platform for PC gaming by Valve",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

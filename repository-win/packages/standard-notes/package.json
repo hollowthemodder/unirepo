@@ -1,0 +1,21 @@
+{
+  "name": "standard-notes",
+  "version": "latest",
+  "description": "End-to-end encrypted notes app for digitalists and professionals",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/StandardNotes/StandardNotes",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://standardnotes.com",
+  "executable": "StandardNotes.StandardNotes",
+  "desktop_entry": {
+    "name": "Standard Notes",
+    "comment": "End-to-end encrypted notes app for digitalists and professionals",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

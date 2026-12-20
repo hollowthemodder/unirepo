@@ -1,0 +1,21 @@
+{
+  "name": "kate",
+  "version": "latest",
+  "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/KDE/Kate",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://kate-editor.org",
+  "executable": "KDE.Kate",
+  "desktop_entry": {
+    "name": "Kate",
+    "comment": "KDE Advanced Text Editor with LSP, split views, and multi-document editing",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bitwarden",
+  "version": "latest",
+  "description": "Open-source password manager for individuals, teams, and organizations",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Bitwarden/Bitwarden",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://bitwarden.com",
+  "executable": "Bitwarden.Bitwarden",
+  "desktop_entry": {
+    "name": "Bitwarden",
+    "comment": "Open-source password manager for individuals, teams, and organizations",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

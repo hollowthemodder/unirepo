@@ -1,0 +1,22 @@
+{
+  "name": "fastfetch",
+  "version": "2.73.1",
+  "description": "Fast, customizable neofetch-like system information tool",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/fastfetch-cli/fastfetch/releases/download/2.73.1/fastfetch-windows-amd64.zip",
+  "sha256": "1fa6d2e258d128c4853aa28e1adaa66e67aaa407efa87b30a4d742c71f3e593c",
+  "dependencies": [],
+  "homepage": "https://github.com/fastfetch-cli/fastfetch",
+  "license": "MIT",
+  "executable": "fastfetch.exe",
+  "desktop_entry": {
+    "name": "Fastfetch",
+    "comment": "Fast, customizable neofetch-like system information tool",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "drawio",
+  "version": "latest",
+  "description": "diagrams.net (draw.io) desktop diagramming and flowchart application",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/JGraph/Draw",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.drawio.com",
+  "executable": "JGraph.Draw",
+  "desktop_entry": {
+    "name": "Drawio",
+    "comment": "diagrams.net (draw.io) desktop diagramming and flowchart application",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

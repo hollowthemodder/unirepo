@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-ide",
+  "version": "latest",
+  "description": "Google Antigravity multi-agent orchestration IDE",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Google/Antigravity",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://antigravity.google",
+  "executable": "Google.Antigravity",
+  "desktop_entry": {
+    "name": "Antigravity Ide",
+    "comment": "Google Antigravity multi-agent orchestration IDE",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

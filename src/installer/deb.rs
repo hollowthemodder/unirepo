@@ -1,5 +1,6 @@
 use std::fs::{self, File};
 use std::io::{Cursor, ErrorKind, Read};
+#[cfg(unix)]
 use std::os::unix::fs::{symlink, PermissionsExt};
 use std::path::{Path, PathBuf};
 
@@ -213,6 +214,7 @@ pub(crate) fn extract_data_tar(name: &str, bytes: &[u8], app_dir: &Path) -> Resu
                 }
                 let mut out = File::create(&target)?;
                 std::io::copy(&mut entry, &mut out)?;
+                #[cfg(unix)]
                 if let Ok(mode) = entry.header().mode() {
                     let _ = fs::set_permissions(&target, fs::Permissions::from_mode(mode));
                 }
@@ -234,11 +236,14 @@ pub(crate) fn extract_data_tar(name: &str, bytes: &[u8], app_dir: &Path) -> Resu
                     let joined = parent.join(&link_target);
                     let _ = safe_join(app_dir, joined.strip_prefix(app_dir).unwrap_or(&link_target))?;
                 }
-                if target.exists() || target.symlink_metadata().is_ok() {
-                    let _ = fs::remove_file(&target);
+                #[cfg(unix)]
+                {
+                    if target.exists() || target.symlink_metadata().is_ok() {
+                        let _ = fs::remove_file(&target);
+                    }
+                    symlink(&link_target, &target)?;
+                    extracted.push(target);
                 }
-                symlink(&link_target, &target)?;
-                extracted.push(target);
             }
             _ => {
                 debug!("Skipping unsupported tar entry '{}' ({:?})", rel.display(), entry_type);
@@ -354,6 +359,7 @@ mod tests {
             desktop_entry: None,
             icon_url: None,
             install_notes: None,
+            install_args: vec![],
             optional_components: vec![],
         };
 

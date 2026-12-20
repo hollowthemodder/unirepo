@@ -1,0 +1,21 @@
+{
+  "name": "zen-browser",
+  "version": "latest",
+  "description": "Privacy-focused, customizable Firefox-based web browser",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Zen-Team/Zen-Browser",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://zen-browser.app",
+  "executable": "Zen-Team.Zen-Browser",
+  "desktop_entry": {
+    "name": "Zen Browser",
+    "comment": "Privacy-focused, customizable Firefox-based web browser",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

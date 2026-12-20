@@ -17,6 +17,10 @@ pub enum PackageFormat {
     Flatpak,
     Rpm,
     Tar,
+    Zip,
+    Exe,
+    Msi,
+    Winget,
 }
 
 impl fmt::Display for PackageFormat {
@@ -27,6 +31,10 @@ impl fmt::Display for PackageFormat {
             PackageFormat::Flatpak => write!(f, "flatpak"),
             PackageFormat::Rpm => write!(f, "rpm"),
             PackageFormat::Tar => write!(f, "tar"),
+            PackageFormat::Zip => write!(f, "zip"),
+            PackageFormat::Exe => write!(f, "exe"),
+            PackageFormat::Msi => write!(f, "msi"),
+            PackageFormat::Winget => write!(f, "winget"),
         }
     }
 }
@@ -41,6 +49,10 @@ impl FromStr for PackageFormat {
             "flatpak" => Ok(PackageFormat::Flatpak),
             "rpm" => Ok(PackageFormat::Rpm),
             "tar" | "tar.gz" | "tar.xz" | "tar.zst" => Ok(PackageFormat::Tar),
+            "zip" => Ok(PackageFormat::Zip),
+            "exe" => Ok(PackageFormat::Exe),
+            "msi" => Ok(PackageFormat::Msi),
+            "winget" => Ok(PackageFormat::Winget),
             _ => Err(UniRepoError::ManifestValidation(format!(
                 "Unsupported package format: '{s}'"
             ))),
@@ -96,6 +108,8 @@ pub struct PackageManifest {
     pub icon_url: Option<String>,
     #[serde(default)]
     pub install_notes: Option<String>,
+    #[serde(default)]
+    pub install_args: Vec<String>,
     #[serde(default)]
     pub optional_components: Vec<OptionalComponent>,
 }

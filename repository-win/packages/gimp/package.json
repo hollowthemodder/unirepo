@@ -1,0 +1,21 @@
+{
+  "name": "gimp",
+  "version": "latest",
+  "description": "GNU Image Manipulation Program - Free and open-source image editor",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/GIMP/GIMP/3",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.gimp.org",
+  "executable": "GIMP.GIMP.3",
+  "desktop_entry": {
+    "name": "Gimp",
+    "comment": "GNU Image Manipulation Program - Free and open-source image editor",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

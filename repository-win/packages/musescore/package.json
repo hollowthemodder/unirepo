@@ -1,0 +1,21 @@
+{
+  "name": "musescore",
+  "version": "latest",
+  "description": "Create, play, and print beautiful sheet music",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/Musescore/Musescore",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://musescore.org",
+  "executable": "Musescore.Musescore",
+  "desktop_entry": {
+    "name": "Musescore",
+    "comment": "Create, play, and print beautiful sheet music",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

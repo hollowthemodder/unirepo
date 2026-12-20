@@ -1,0 +1,21 @@
+{
+  "name": "mp3tag",
+  "version": "latest",
+  "description": "Universal audio tag editor for Windows (replaces Linux EarTag)",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/FlorianHeidenreich/Mp3tag",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://www.mp3tag.de/en/",
+  "executable": "FlorianHeidenreich.Mp3tag",
+  "desktop_entry": {
+    "name": "Mp3Tag",
+    "comment": "Universal audio tag editor for Windows (replaces Linux EarTag)",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

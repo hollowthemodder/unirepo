@@ -1,0 +1,21 @@
+{
+  "name": "kdenlive",
+  "version": "latest",
+  "description": "Free and open-source non-linear video editor by KDE",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "winget",
+  "download_url": "https://winget.run/pkg/KDE/Kdenlive",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [],
+  "homepage": "https://kdenlive.org",
+  "executable": "KDE.Kdenlive",
+  "desktop_entry": {
+    "name": "Kdenlive",
+    "comment": "Free and open-source non-linear video editor by KDE",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}

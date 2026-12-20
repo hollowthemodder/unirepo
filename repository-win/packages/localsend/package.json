@@ -1,0 +1,22 @@
+{
+  "name": "localsend",
+  "version": "1.19.1",
+  "description": "Open-source cross-platform alternative to AirDrop for local file sharing",
+  "maintainer": "hollowthemodder <hollowthemodder@users.noreply.github.com>",
+  "architecture": "x86_64",
+  "format": "zip",
+  "download_url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.zip",
+  "sha256": "d1053adabb90d8bf957506edb6579be72470fd9fded855b12fa5d06b59994250",
+  "dependencies": [],
+  "homepage": "https://localsend.org",
+  "license": "MIT",
+  "executable": "localsend_app.exe",
+  "desktop_entry": {
+    "name": "Localsend",
+    "comment": "Open-source cross-platform alternative to AirDrop for local file sharing",
+    "categories": [
+      "Utility"
+    ],
+    "terminal": false
+  }
+}
