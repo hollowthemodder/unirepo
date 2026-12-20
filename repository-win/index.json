@@ -207,13 +207,6 @@
       "architecture": "x86_64"
     },
     {
-      "name": "linusware",
-      "version": "latest",
-      "description": "Windows App Installer / Scoop-style utility (replaces Linux LinusWare)",
-      "format": "winget",
-      "architecture": "x86_64"
-    },
-    {
       "name": "lm-studio",
       "version": "latest",
       "description": "LM Studio - Discover, download, and run local LLMs privately",

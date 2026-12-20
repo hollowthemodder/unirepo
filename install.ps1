@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 $InstallDir = Join-Path $env:LOCALAPPDATA "unirepo\bin"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null

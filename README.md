@@ -32,7 +32,7 @@ cargo install --git https://github.com/hollowthemodder/unirepo.git
 unirepo -Sy
 ```
 
-On Windows, UniRepo installs apps into `%LOCALAPPDATA%\unirepo\apps`, creates `.cmd` shims in `%LOCALAPPDATA%\unirepo\bin` (automatically added to User `PATH`), adds Start Menu shortcuts, and syncs from `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo-win/main` (`53` Windows packages supporting `.zip`, `.exe`, `.msi`, `.tar.*`, and `winget`).
+On Windows, UniRepo installs apps into `%LOCALAPPDATA%\unirepo\apps`, creates `.cmd` shims in `%LOCALAPPDATA%\unirepo\bin` (automatically added to User `PATH`), adds Start Menu shortcuts, and syncs from `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo-win/main` (`52` Windows packages supporting `.zip`, `.exe`, `.msi`, `.tar.*`, and `winget`).
 
 ### Distro Packages & Linux From Scratch (LFS)
 
