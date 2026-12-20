@@ -19,6 +19,21 @@ cargo install --git https://github.com/hollowthemodder/unirepo.git
 unirepo -Sy
 ```
 
+### Windows (PowerShell)
+Requires Rust (`https://rustup.rs/`) if no prebuilt release binary is attached:
+
+```powershell
+irm https://raw.githubusercontent.com/hollowthemodder/unirepo/main/install.ps1 | iex
+```
+
+Or install directly with Cargo in PowerShell:
+```powershell
+cargo install --git https://github.com/hollowthemodder/unirepo.git
+unirepo -Sy
+```
+
+On Windows, UniRepo installs apps into `%LOCALAPPDATA%\unirepo\apps`, creates `.cmd` shims in `%LOCALAPPDATA%\unirepo\bin` (automatically added to User `PATH`), adds Start Menu shortcuts, and syncs from `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo-win/main` (`53` Windows packages supporting `.zip`, `.exe`, `.msi`, `.tar.*`, and `winget`).
+
 ### Distro Packages & Linux From Scratch (LFS)
 
 - **Arch Linux**:
@@ -81,5 +96,8 @@ There are currently **54 packages** available in the default repository — see 
 
 ## Custom Repositories
 
-By default, UniRepo syncs from `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo/main`.
+By default, UniRepo syncs from:
+- **Linux**: `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo/main`
+- **Windows**: `https://raw.githubusercontent.com/hollowthemodder/unirepo-repo-win/main`
+
 You can point it at any compatible repository using `--repo-url <URL>` or `UNIREPO_REPO_URL`.
