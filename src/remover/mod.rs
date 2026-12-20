@@ -9,7 +9,9 @@ use crate::database::Database;
 use crate::desktop::{refresh_desktop_caches, DesktopPaths};
 use crate::installer::flatpak::uninstall_flatpak;
 use crate::package::PackageFormat;
-use crate::utils::{confirm_action, Result, UniRepoError};
+use crate::utils::{
+    confirm_action, print_done_banner, print_section, print_step_bar, Result, UniRepoError,
+};
 
 /// Removes installed packages by deleting only files explicitly tracked in SQLite.
 /// With `recursive` (`-s`), also removes dependent/orphaned UniRepo packages.
@@ -23,6 +25,8 @@ pub fn remove_packages(
     nosave: bool,
     noconfirm: bool,
 ) -> Result<()> {
+    let remove_start = std::time::Instant::now();
+    print_section("Checking packages to remove...");
     let target_names = if recursive {
         expand_recursive_targets(packages, db)?
     } else {
@@ -38,23 +42,28 @@ pub fn remove_packages(
         plan.push((pkg, files));
     }
 
-    let pkg_list: Vec<String> = plan
-        .iter()
-        .map(|(pkg, _)| format!("{}-{}", pkg.name, pkg.version))
-        .collect();
-    println!("\nPackages ({}) {}\n", plan.len(), pkg_list.join("  "));
+    println!();
+    println!("  {:<22} {:<16} {:<10} {}", "Package", "Version", "Format", "Tracked Files");
+    println!("  {}", "─".repeat(66));
+    for (pkg, files) in &plan {
+        println!(
+            "  {:<22} {:<16} {:<10} {}",
+            pkg.name,
+            pkg.version,
+            pkg.format,
+            files.len()
+        );
+    }
+    println!();
 
     if !confirm_action(":: Do you want to remove these packages?", noconfirm)? {
         return Err(UniRepoError::Cancelled);
     }
 
-    println!(":: Processing package changes...");
+    print_section("Processing package changes...");
     let total = plan.len();
     for (idx, (pkg, files)) in plan.into_iter().enumerate() {
-        use std::io::Write;
-        let label = format!("({}/{}) removing {}", idx + 1, total, pkg.name);
-        print!("\r{label:<36} [------------------------]   0%");
-        let _ = std::io::stdout().flush();
+        print_step_bar(idx + 1, total, "removing", &pkg.name, 0);
         if pkg.format == PackageFormat::Flatpak {
             uninstall_flatpak(&pkg.downloaded_file)?;
         }
@@ -66,10 +75,12 @@ pub fn remove_packages(
                 debug!("Removed cached download '{}'", dl_path.display());
             }
         }
-        println!("\r{label:<36} [########################] 100%");
+        print_step_bar(idx + 1, total, "removing", &pkg.name, 100);
+        println!();
     }
 
     refresh_desktop_caches(&DesktopPaths::resolve());
+    print_done_banner("Removed", total, remove_start.elapsed());
     Ok(())
 }
 

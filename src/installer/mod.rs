@@ -22,7 +22,10 @@ use crate::package::{DesktopEntryInfo, OptionalComponent, PackageFormat, Package
 use crate::repository::sync::download_file_with_progress;
 use crate::repository::RepositoryReader;
 use crate::security::{check_file_conflicts, verify_file_sha256};
-use crate::utils::{confirm_action, current_timestamp_utc, Result, UniRepoError};
+use crate::utils::{
+    confirm_action, current_timestamp_utc, print_done_banner, print_section, print_step_bar,
+    Result, UniRepoError,
+};
 
 /// Runtime paths and metadata needed by package installers.
 #[derive(Debug, Clone)]
@@ -155,44 +158,8 @@ pub fn install_packages(
     }
 
     ensure_bin_dir_in_path(&ctx.bin_dir, &manifests[0].name);
-    print_done_banner(total_steps, install_start.elapsed());
+    print_done_banner("Installed", total_steps, install_start.elapsed());
     Ok(())
-}
-
-fn print_section(msg: &str) {
-    use std::io::IsTerminal;
-    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
-        println!("\x1b[1;34m::\x1b[0m \x1b[1m{msg}\x1b[0m");
-    } else {
-        println!(":: {msg}");
-    }
-}
-
-fn print_done_banner(count: usize, elapsed: std::time::Duration) {
-    use std::io::IsTerminal;
-    let secs = elapsed.as_secs_f64();
-    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
-        println!("\x1b[1;32m✓\x1b[0m Installed \x1b[1m{count}\x1b[0m package(s) in {secs:.1}s");
-    } else {
-        println!("Installed {count} package(s) in {secs:.1}s");
-    }
-}
-
-fn print_step_bar(idx: usize, total: usize, verb: &str, name: &str, pct: usize) {
-    use std::io::{IsTerminal, Write};
-    let width = 24usize;
-    let filled = (pct * width) / 100;
-    let rem = width.saturating_sub(filled);
-    let label = format!("({idx}/{total}) {verb} {name}");
-    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
-        let done_bar = "━".repeat(filled);
-        let todo_bar = "─".repeat(rem);
-        print!("\r\x1b[1m{label:<36}\x1b[0m [\x1b[1;32m{done_bar}\x1b[90m{todo_bar}\x1b[0m] \x1b[1m{pct:3}%\x1b[0m");
-    } else {
-        let bar: String = "#".repeat(filled) + &"-".repeat(rem);
-        print!("\r{label:<36} [{bar}] {pct:3}%");
-    }
-    let _ = std::io::stdout().flush();
 }
 
 /// Downloads, verifies, installs, and records a single package manifest, returning tracked files.

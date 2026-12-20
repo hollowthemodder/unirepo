@@ -150,3 +150,42 @@ pub fn confirm_action(prompt: &str, noconfirm: bool) -> Result<bool> {
     let trimmed = input.trim().to_ascii_lowercase();
     Ok(trimmed.is_empty() || trimmed == "y" || trimmed == "yes")
 }
+
+/// Prints a styled `::` section header.
+pub fn print_section(msg: &str) {
+    use std::io::IsTerminal;
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        println!("\x1b[1;34m::\x1b[0m \x1b[1m{msg}\x1b[0m");
+    } else {
+        println!(":: {msg}");
+    }
+}
+
+/// Prints a styled completion banner (`✓ Installed/Removed N package(s) in X.Xs`).
+pub fn print_done_banner(verb: &str, count: usize, elapsed: std::time::Duration) {
+    use std::io::IsTerminal;
+    let secs = elapsed.as_secs_f64();
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        println!("\x1b[1;32m✓\x1b[0m {verb} \x1b[1m{count}\x1b[0m package(s) in {secs:.1}s");
+    } else {
+        println!("{verb} {count} package(s) in {secs:.1}s");
+    }
+}
+
+/// Prints a styled step progress bar (`(1/3) installing/removing <name>`).
+pub fn print_step_bar(idx: usize, total: usize, verb: &str, name: &str, pct: usize) {
+    use std::io::{IsTerminal, Write};
+    let width = 24usize;
+    let filled = (pct * width) / 100;
+    let rem = width.saturating_sub(filled);
+    let label = format!("({idx}/{total}) {verb} {name}");
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        let done_bar = "━".repeat(filled);
+        let todo_bar = "─".repeat(rem);
+        print!("\r\x1b[1m{label:<36}\x1b[0m [\x1b[1;32m{done_bar}\x1b[90m{todo_bar}\x1b[0m] \x1b[1m{pct:3}%\x1b[0m");
+    } else {
+        let bar: String = "#".repeat(filled) + &"-".repeat(rem);
+        print!("\r{label:<36} [{bar}] {pct:3}%");
+    }
+    let _ = std::io::stdout().flush();
+}
