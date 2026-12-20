@@ -362,7 +362,7 @@
     },
     {
       "name": "eartag-rs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
       "format": "tar",
       "architecture": "x86_64"
