@@ -1,0 +1,22 @@
+{
+  "name": "kate",
+  "version": "latest",
+  "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing (Flatpak)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "flatpak",
+  "download_url": "https://flathub.org/apps/org.kde.kate",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dependencies": ["flatpak"],
+  "homepage": "https://kate-editor.org",
+  "license": "LGPL-2.0",
+  "executable": "org.kde.kate",
+  "desktop_entry": {
+    "name": "Kate",
+    "generic_name": "Advanced Text Editor",
+    "comment": "KDE Advanced Text Editor",
+    "categories": ["Utility", "TextEditor", "Development"],
+    "terminal": false
+  },
+  "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/kate.svg"
+}

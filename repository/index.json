@@ -366,6 +366,13 @@
       "description": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
       "format": "tar",
       "architecture": "x86_64"
+    },
+    {
+      "name": "kate",
+      "version": "latest",
+      "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing (Flatpak)",
+      "format": "flatpak",
+      "architecture": "x86_64"
     }
   ]
 }
