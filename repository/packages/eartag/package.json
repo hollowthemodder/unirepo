@@ -1,0 +1,22 @@
+{
+  "name": "eartag",
+  "version": "latest",
+  "description": "Edit audio file tags easily (MP3, OGG, FLAC, M4A, WAV)",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "flatpak",
+  "download_url": "https://flathub.org/apps/app.drey.EarTag",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dependencies": ["flatpak"],
+  "homepage": "https://github.com/serialuart/eartag",
+  "license": "MIT",
+  "executable": "app.drey.EarTag",
+  "desktop_entry": {
+    "name": "Ear Tag",
+    "generic_name": "Audio Tag Editor",
+    "comment": "Edit audio file tags",
+    "categories": ["AudioVideo", "Audio", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/app.drey.EarTag.svg"
+}

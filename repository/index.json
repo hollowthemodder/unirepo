@@ -352,6 +352,13 @@
       "description": "Fluxer Desktop Application - Open-source chat and voice platform",
       "format": "tar",
       "architecture": "x86_64"
+    },
+    {
+      "name": "eartag",
+      "version": "latest",
+      "description": "Edit audio file tags easily (MP3, OGG, FLAC, M4A, WAV)",
+      "format": "flatpak",
+      "architecture": "x86_64"
     }
   ]
 }
