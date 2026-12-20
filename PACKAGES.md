@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **49 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **50 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -23,6 +23,7 @@ UniRepo currently tracks **49 packages** in the default repository (`hollowthemo
 | `example-app` | `1.0.0` | `appimage` | `x86_64` | Reference AppImage application for UniRepo testing |
 | `fastfetch` | `2.73.1` | `deb` | `x86_64` | Fast, customizable neofetch-like system information tool |
 | `fd` | `10.5.2` | `deb` | `x86_64` | Simple, fast, and user-friendly alternative to find |
+| `fluxer` | `2026.1219.40327` | `tar` | `x86_64` | Fluxer Desktop Application - Open-source chat and voice platform |
 | `gimp` | `3.0.8` | `appimage` | `x86_64` | GNU Image Manipulation Program - Free and open-source image editor |
 | `google-chrome` | `latest` | `deb` | `x86_64` | Fast, secure web browser built by Google |
 | `inkscape` | `1.4` | `appimage` | `x86_64` | Professional vector graphics editor |

@@ -1,0 +1,21 @@
+{
+  "name": "fluxer",
+  "version": "2026.1219.40327",
+  "description": "Fluxer Desktop Application - Open-source chat and voice platform",
+  "maintainer": "UniRepo Community <maintainers@unirepo.org>",
+  "architecture": "x86_64",
+  "format": "tar",
+  "download_url": "https://api.fluxer.app/dl/desktop/stable/linux/x64/2026.1219.40327/tar_gz",
+  "sha256": "847d06f8cd53ae5ec12a0cfd7b3732dc7560389378dba02d3d26d5387f981218",
+  "dependencies": [],
+  "homepage": "https://fluxer.app",
+  "license": "AGPL-3.0",
+  "executable": "Fluxer-2026.1219.40327-linux-x64/fluxer",
+  "desktop_entry": {
+    "name": "Fluxer",
+    "generic_name": "Internet Messenger",
+    "comment": "Fluxer Desktop Application",
+    "categories": ["Network", "InstantMessaging"],
+    "terminal": false
+  }
+}

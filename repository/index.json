@@ -345,6 +345,13 @@
       "description": "Free and open-source cross-platform multimedia player (Flatpak)",
       "format": "flatpak",
       "architecture": "x86_64"
+    },
+    {
+      "name": "fluxer",
+      "version": "2026.1219.40327",
+      "description": "Fluxer Desktop Application - Open-source chat and voice platform",
+      "format": "tar",
+      "architecture": "x86_64"
     }
   ]
 }

@@ -140,8 +140,11 @@ pub fn download_file_with_progress(
 }
 
 fn draw_progress(label: &str, downloaded: u64, total: Option<u64>, elapsed: Duration) {
+    use std::io::IsTerminal;
+    let color = std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none();
     let dl_mib = downloaded as f64 / (1024.0 * 1024.0);
     let secs = elapsed.as_secs_f64().max(0.001);
+    let bytes_per_sec = downloaded as f64 / secs;
     let speed_mib = dl_mib / secs;
     let speed_str = if speed_mib >= 1.0 {
         format!("{speed_mib:5.1} MiB/s")
@@ -153,10 +156,26 @@ fn draw_progress(label: &str, downloaded: u64, total: Option<u64>, elapsed: Dura
         Some(t) if t > 0 => {
             let pct = ((downloaded as f64 / t as f64) * 100.0).min(100.0);
             let total_mib = t as f64 / (1024.0 * 1024.0);
+            let eta_secs = if bytes_per_sec > 1.0 && downloaded < t {
+                ((t - downloaded) as f64 / bytes_per_sec).round() as u64
+            } else {
+                0
+            };
+            let eta_str = format!("{:02}:{:02}", eta_secs / 60, eta_secs % 60);
             let width = 22usize;
             let filled = ((pct / 100.0) * width as f64).round() as usize;
-            let bar: String = "#".repeat(filled) + &"-".repeat(width.saturating_sub(filled));
-            print!("\r  {label:<22} {dl_mib:6.2}/{total_mib:6.2} MiB  {speed_str}  [{bar}] {pct:5.1}%");
+            let rem = width.saturating_sub(filled);
+            if color {
+                let done_bar = "━".repeat(filled);
+                let head = if rem > 0 { "╸" } else { "" };
+                let todo_bar = "─".repeat(rem.saturating_sub(1));
+                print!(
+                    "\r  \x1b[1m{label:<22}\x1b[0m {dl_mib:6.2}/{total_mib:6.2} MiB  \x1b[36m{speed_str}\x1b[0m  {eta_str}  [\x1b[1;32m{done_bar}\x1b[1;33m{head}\x1b[90m{todo_bar}\x1b[0m] \x1b[1m{pct:5.1}%\x1b[0m"
+                );
+            } else {
+                let bar: String = "#".repeat(filled) + &"-".repeat(rem);
+                print!("\r  {label:<22} {dl_mib:6.2}/{total_mib:6.2} MiB  {speed_str}  {eta_str}  [{bar}] {pct:5.1}%");
+            }
         }
         _ => {
             print!("\r  {label:<22} {dl_mib:6.2} MiB  {speed_str}");

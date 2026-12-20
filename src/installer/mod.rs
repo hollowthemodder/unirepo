@@ -60,23 +60,30 @@ pub fn install_packages(
     ctx: &InstallContext,
     noconfirm: bool,
 ) -> Result<()> {
-    println!(":: Resolving packages...");
+    let install_start = std::time::Instant::now();
+    print_section("Resolving packages...");
     let mut manifests = Vec::with_capacity(packages.len());
     for name in packages {
         manifests.push(repo.load_manifest(name)?);
     }
 
-    let pkg_list: Vec<String> = manifests
-        .iter()
-        .map(|m| format!("{}-{}", m.name, m.version))
-        .collect();
-    println!("\nPackages ({}) {}", manifests.len(), pkg_list.join("  "));
+    println!();
+    println!("  {:<22} {:<16} {:<10} {}", "Package", "Version", "Format", "Target");
+    println!("  {}", "─".repeat(66));
     for m in &manifests {
+        println!(
+            "  {:<22} {:<16} {:<10} {}/{}",
+            m.name,
+            m.version,
+            m.format,
+            ctx.apps_base_dir.display(),
+            m.name
+        );
         if !m.dependencies.is_empty() {
-            println!("  {} depends on: {}", m.name, m.dependencies.join(", "));
+            println!("    └─ depends on: {}", m.dependencies.join(", "));
         }
         if let Some(notes) = &m.install_notes {
-            println!("  {} note: {notes}", m.name);
+            println!("    └─ note: {notes}");
         }
     }
     println!();
@@ -98,7 +105,7 @@ pub fn install_packages(
         deps::ensure_system_dependencies(&sys_deps, &m.format, noconfirm)?;
     }
 
-    println!(":: Retrieving packages...");
+    print_section("Retrieving packages...");
     let mut downloaded_paths = Vec::with_capacity(manifests.len());
     for m in &manifests {
         downloaded_paths.push(retrieve_and_verify(m, ctx)?);
@@ -110,7 +117,7 @@ pub fn install_packages(
             .map(|c| c.len())
             .sum::<usize>();
 
-    println!(":: Processing package changes...");
+    print_section("Processing package changes...");
     ensure_sudo_cached_if_needed(&ctx.bin_dir)?;
     let mut step_num = 0usize;
     for ((manifest, download_dest), selected_components) in manifests
@@ -148,16 +155,43 @@ pub fn install_packages(
     }
 
     ensure_bin_dir_in_path(&ctx.bin_dir, &manifests[0].name);
+    print_done_banner(total_steps, install_start.elapsed());
     Ok(())
 }
 
+fn print_section(msg: &str) {
+    use std::io::IsTerminal;
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        println!("\x1b[1;34m::\x1b[0m \x1b[1m{msg}\x1b[0m");
+    } else {
+        println!(":: {msg}");
+    }
+}
+
+fn print_done_banner(count: usize, elapsed: std::time::Duration) {
+    use std::io::IsTerminal;
+    let secs = elapsed.as_secs_f64();
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        println!("\x1b[1;32m✓\x1b[0m Installed \x1b[1m{count}\x1b[0m package(s) in {secs:.1}s");
+    } else {
+        println!("Installed {count} package(s) in {secs:.1}s");
+    }
+}
+
 fn print_step_bar(idx: usize, total: usize, verb: &str, name: &str, pct: usize) {
-    use std::io::Write;
+    use std::io::{IsTerminal, Write};
     let width = 24usize;
     let filled = (pct * width) / 100;
-    let bar: String = "#".repeat(filled) + &"-".repeat(width.saturating_sub(filled));
+    let rem = width.saturating_sub(filled);
     let label = format!("({idx}/{total}) {verb} {name}");
-    print!("\r{label:<36} [{bar}] {pct:3}%");
+    if std::io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none() {
+        let done_bar = "━".repeat(filled);
+        let todo_bar = "─".repeat(rem);
+        print!("\r\x1b[1m{label:<36}\x1b[0m [\x1b[1;32m{done_bar}\x1b[90m{todo_bar}\x1b[0m] \x1b[1m{pct:3}%\x1b[0m");
+    } else {
+        let bar: String = "#".repeat(filled) + &"-".repeat(rem);
+        print!("\r{label:<36} [{bar}] {pct:3}%");
+    }
     let _ = std::io::stdout().flush();
 }
 
