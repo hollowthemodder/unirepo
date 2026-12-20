@@ -1,6 +1,6 @@
 # Available Packages
 
-UniRepo currently tracks **51 packages** in the default repository (`hollowthemodder/unirepo-repo`).
+UniRepo currently tracks **52 packages** in the default repository (`hollowthemodder/unirepo-repo`).
 
 | Package | Version | Format | Arch | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -21,6 +21,7 @@ UniRepo currently tracks **51 packages** in the default repository (`hollowthemo
 | `discord` | `1.0.176` | `deb` | `x86_64` | All-in-one voice, video, and text chat for communities |
 | `drawio` | `32.8.8` | `appimage` | `x86_64` | diagrams.net (draw.io) desktop diagramming and flowchart application |
 | `eartag` | `latest` | `flatpak` | `x86_64` | Edit audio file tags easily (MP3, OGG, FLAC, M4A, WAV) |
+| `eartag-rs` | `0.1.0` | `tar` | `x86_64` | Fast, crash-free native Rust audio tag editor inspired by Ear Tag |
 | `example-app` | `1.0.0` | `appimage` | `x86_64` | Reference AppImage application for UniRepo testing |
 | `fastfetch` | `2.73.1` | `deb` | `x86_64` | Fast, customizable neofetch-like system information tool |
 | `fd` | `10.5.2` | `deb` | `x86_64` | Simple, fast, and user-friendly alternative to find |

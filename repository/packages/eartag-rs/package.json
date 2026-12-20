@@ -1,0 +1,22 @@
+{
+  "name": "eartag-rs",
+  "version": "0.1.0",
+  "description": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
+  "maintainer": "hollowthemodder",
+  "architecture": "x86_64",
+  "format": "tar",
+  "download_url": "https://github.com/hollowthemodder/eartag-rs/releases/download/v0.1.0/eartag-rs-0.1.0-linux-x64.tar.gz",
+  "sha256": "46dfe70eba52418a8bc49691074408198ecc48adafeb350f5fac5bfe0eeca129",
+  "dependencies": [],
+  "homepage": "https://github.com/hollowthemodder/eartag-rs",
+  "license": "MIT",
+  "executable": "eartag-rs",
+  "desktop_entry": {
+    "name": "EarTag RS",
+    "generic_name": "Audio Tag Editor",
+    "comment": "Fast, crash-free audio tag editor",
+    "categories": ["AudioVideo", "Audio", "Utility"],
+    "terminal": false
+  },
+  "icon_url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/app.drey.EarTag.svg"
+}

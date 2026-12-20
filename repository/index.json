@@ -359,6 +359,13 @@
       "description": "Edit audio file tags easily (MP3, OGG, FLAC, M4A, WAV)",
       "format": "flatpak",
       "architecture": "x86_64"
+    },
+    {
+      "name": "eartag-rs",
+      "version": "0.1.0",
+      "description": "Fast, crash-free native Rust audio tag editor inspired by Ear Tag",
+      "format": "tar",
+      "architecture": "x86_64"
     }
   ]
 }
