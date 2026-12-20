@@ -369,9 +369,9 @@
     },
     {
       "name": "kate",
-      "version": "latest",
-      "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing (Flatpak)",
-      "format": "flatpak",
+      "version": "master-13238",
+      "description": "KDE Advanced Text Editor with LSP, split views, and multi-document editing",
+      "format": "appimage",
       "architecture": "x86_64"
     }
   ]

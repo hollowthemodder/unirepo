@@ -29,7 +29,7 @@ UniRepo currently tracks **53 packages** in the default repository (`hollowthemo
 | `gimp` | `3.0.8` | `appimage` | `x86_64` | GNU Image Manipulation Program - Free and open-source image editor |
 | `google-chrome` | `latest` | `deb` | `x86_64` | Fast, secure web browser built by Google |
 | `inkscape` | `1.4` | `appimage` | `x86_64` | Professional vector graphics editor |
-| `kate` | `latest` | `flatpak` | `x86_64` | KDE Advanced Text Editor with LSP, split views, and multi-document editing (Flatpak) |
+| `kate` | `master-13238` | `appimage` | `x86_64` | KDE Advanced Text Editor with LSP, split views, and multi-document editing |
 | `kdenlive` | `26.12.0` | `appimage` | `x86_64` | Free and open-source non-linear video editor by KDE |
 | `keepassxc` | `2.8.0` | `appimage` | `x86_64` | Cross-platform community-driven port of KeePass Password Safe |
 | `kitty` | `0.51.1` | `tar` | `x86_64` | Fast, feature-rich, GPU-based terminal emulator |
