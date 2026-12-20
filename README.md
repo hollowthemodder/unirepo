@@ -19,6 +19,33 @@ cargo install --git https://github.com/hollowthemodder/unirepo.git
 unirepo -Sy
 ```
 
+### Distro Packages & Linux From Scratch (LFS)
+
+- **Arch Linux**:
+  ```bash
+  cd packaging/arch && makepkg -si
+  ```
+- **Debian / Ubuntu / Mint**:
+  ```bash
+  ./packaging/debian/build-deb.sh
+  sudo apt install ./unirepo_1.1.0_*.deb
+  ```
+- **Fedora / openSUSE**:
+  ```bash
+  rpmbuild -bb packaging/fedora/unirepo.spec
+  ```
+- **Gentoo**:
+  Use [packaging/gentoo/unirepo-1.1.0.ebuild](packaging/gentoo/unirepo-1.1.0.ebuild) in a local overlay (`emerge sys-apps/unirepo`).
+- **Linux From Scratch (LFS)**:
+  UniRepo bundles SQLite and uses `rustls`, so it only requires `rustc`, `cargo`, and `gcc`:
+  ```bash
+  git clone https://github.com/hollowthemodder/unirepo.git
+  cd unirepo
+  cargo build --release --locked
+  install -Dm755 target/release/unirepo /usr/bin/unirepo
+  unirepo -Sy
+  ```
+
 ## Usage
 
 ```bash
