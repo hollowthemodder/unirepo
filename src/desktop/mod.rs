@@ -86,7 +86,7 @@ pub fn integrate_desktop_entry(
             }
             Err(e) => {
                 let _ = fs::remove_file(&tmp_icon);
-                warn!("Could not download icon from '{icon_url}': {e}");
+                debug!("Could not download icon from '{icon_url}': {e}");
             }
         }
     }

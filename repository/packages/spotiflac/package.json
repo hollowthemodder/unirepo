@@ -7,7 +7,10 @@
   "format": "deb",
   "download_url": "https://github.com/spotiflac/spotiflac/releases/download/v1.4.2/spotiflac_1.4.2_amd64.deb",
   "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
-  "dependencies": ["libgtk-3-0", "libssl3"],
+  "dependencies": [
+    "libgtk-3-0",
+    "libssl3"
+  ],
   "homepage": "https://github.com/spotiflac/spotiflac",
   "license": "MIT",
   "executable": "usr/bin/spotiflac",
@@ -15,8 +18,10 @@
     "name": "SpotiFLAC",
     "generic_name": "Music Utility",
     "comment": "Manage and archive lossless audio metadata",
-    "categories": ["AudioVideo", "Audio"],
+    "categories": [
+      "AudioVideo",
+      "Audio"
+    ],
     "terminal": false
-  },
-  "icon_url": "https://raw.githubusercontent.com/spotiflac/spotiflac/main/assets/icon.png"
+  }
 }

@@ -7,7 +7,9 @@
   "format": "appimage",
   "download_url": "https://github.com/stacher/stacher-releases/releases/download/v7.0.14/Stacher-7.0.14.AppImage",
   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "dependencies": ["fuse3"],
+  "dependencies": [
+    "fuse3"
+  ],
   "homepage": "https://stacher.io",
   "license": "Proprietary",
   "executable": "Stacher-7.0.14.AppImage",
@@ -15,9 +17,11 @@
     "name": "Stacher",
     "generic_name": "Media Downloader",
     "comment": "Download video and audio using yt-dlp",
-    "categories": ["AudioVideo", "Network"],
+    "categories": [
+      "AudioVideo",
+      "Network"
+    ],
     "terminal": false
   },
-  "icon_url": "https://stacher.io/assets/icon.png",
   "install_notes": "Requires FUSE (fuse2 or fuse3) on the host distribution to run AppImages."
 }
